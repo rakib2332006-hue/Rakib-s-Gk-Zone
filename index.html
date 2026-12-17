@@ -262,20 +262,20 @@
     <!-- Class View -->
     <section id="classView" class="hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <h2 id="activeClassLabel" style="color:var(--primary-dark);">ক্লাস 1</h2>
+        <h2 id="activeClassLabel" style="color:var(--primary-dark);">ক্লাস 2</h2>
       </div>
       <div class="mode-switch">
-        <button id="studyTabBtn" class="btn" onclick="switchMode('study')">📖 পড়ার অংশ (উত্তরসহ)</button>
-        <button id="quizTabBtn" class="btn active" onclick="switchMode('quiz')">📝 কুইজ পরীক্ষা</button>
-        <button id="shuffleQuizBtn" class="btn" onclick="renderQuiz()">🔀 নতুন করে শাফেল করো</button>
+        <button id="studyTabBtn" class="btn active" onclick="switchMode('study')">📖 পড়ার অংশ (উত্তরসহ)</button>
+        <button id="quizTabBtn" class="btn" onclick="switchMode('quiz')">📝 কুইজ পরীক্ষা</button>
+        <button id="shuffleQuizBtn" class="btn hidden" onclick="renderQuiz()">🔀 নতুন করে শাফেল করো</button>
       </div>
 
-      <div id="studySection" class="hidden">
+      <div id="studySection" class="">
         <input type="text" id="searchInput" class="search-box" placeholder="প্রশ্ন বা টপিক লিখে খুঁজো..." oninput="renderStudy()">
         <div id="studyList"></div>
       </div>
 
-      <div id="quizSection" class="">
+      <div id="quizSection" class="hidden">
         <div id="quizList"></div>
         <div class="quiz-footer">
           <div id="scoreBox" class="score-box"></div>
@@ -2445,6 +2445,7 @@
     loadClassesFromStore();
     renderHome();
   </script>
+
 
 
 
