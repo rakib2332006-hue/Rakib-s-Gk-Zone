@@ -53,8 +53,6 @@
       box-shadow: var(--shadow); margin-bottom: 20px;
     }
 
-    .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
     .btn {
       border: none; background: var(--surface-alt); color: var(--text);
       padding: 9px 15px; border-radius: 10px; font-size: 0.92rem;
@@ -80,7 +78,7 @@
     }
     .class-card h2 { font-size: 1.3rem; color: var(--primary-dark); }
     .class-card .meta { font-size: 0.9rem; color: var(--muted); }
-    .card-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    .card-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .mode-switch { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
 
@@ -149,26 +147,24 @@
     }
     .score-box { font-size: 1.08rem; font-weight: 700; color: var(--primary-dark); }
     .hidden { display: none !important; }
+    footer { text-align: center; margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
   </style>
 </head>
 <body>
   <header>
     <h1>Rakib's GK Zone</h1>
-    <p>কোনো কোডিং ছাড়াই সরাসরি নতুন ক্লাস যোগ করো, পড়ো এবং কুইজ দাও</p>
+    <p>সাধারণ জ্ঞান অনুশীলন ও কুইজ প্ল্যাটফর্ম</p>
   </header>
 
   <div class="container">
     <div class="topbar">
-      <div class="topbar-actions">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
         <button class="btn primary" onclick="showHome()">🏠 সব ক্লাস</button>
-        <button class="btn active" onclick="openAddClass()">➕ নতুন ক্লাস যোগ করো</button>
+        <button id="adminAddBtn" class="btn active hidden" onclick="openAddClass()">➕ নতুন ক্লাস যোগ করো</button>
+        <button id="adminExitBtn" class="btn hidden" onclick="exitAdmin()">🔒 অ্যাডমিন লক করো</button>
       </div>
-      <div class="topbar-actions">
-        <button class="btn" onclick="exportBackup()">💾 ব্যাকআপ ডাউনলোড</button>
-        <label class="btn" style="margin:0;">
-          📂 ব্যাকআপ আপলোড
-          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
-        </label>
+      <div id="statusBadge" style="font-size:0.88rem; color:var(--muted); font-weight:600;">
+        পাবলিক ভিউ
       </div>
     </div>
 
@@ -177,10 +173,10 @@
       <div id="classGrid" class="class-grid"></div>
     </section>
 
-    <!-- Add Class View -->
+    <!-- Add Class View (Admin Only) -->
     <section id="addClassView" class="hidden">
       <div class="panel">
-        <h3>➕ নতুন ক্লাস তৈরি করো (কোডিং ছাড়াই)</h3>
+        <h3>➕ নতুন ক্লাস তৈরি করো</h3>
         <label style="font-weight:600; display:block; margin-bottom:4px;">ক্লাসের নাম:</label>
         <input id="newClassTitle" class="input-field" placeholder="যেমন: ক্লাস ৩" />
 
@@ -188,31 +184,27 @@
         <input id="newClassSubtitle" class="input-field" placeholder="যেমন: বাংলাদেশের নদী ও নদ-নদী (৫০টি MCQ)" />
 
         <div class="help-box">
-          <strong>প্রশ্ন পেস্ট করার একদম সহজ ফরম্যাট:</strong> প্রতিটা প্রশ্নের জন্য ১ লাইনে প্রশ্ন, পরের লাইনে রেফারেন্স (না থাকলে বাদ দিতে পারো), তারপরে ৪টি অপশন, আর শেষে <code>উত্তর: ...</code> লিখে একটি ফাঁকা লাইন দাও।
+          <strong>প্রশ্ন পেস্ট করার ফরম্যাট:</strong>
           <pre>১. বাংলাদেশের দীর্ঘতম নদী কোনটি?
 [৪০তম বিসিএস]
 মেঘনা
 পদ্মা
 যমুনা
 ব্রহ্মপুত্র
-উত্তর: মেঘনা
-
-২. পদ্মা সেতুর দৈর্ঘ্য কত কিলোমিটার?
-[সাম্প্রতিক GK]
-৫.১৫ কিমি
-৬.১৫ কিমি
-৭.১৫ কিমি
-৬.৫০ কিমি
-উত্তর: ৬.১৫ কিমি</pre>
+উত্তর: মেঘনা</pre>
         </div>
 
         <label style="font-weight:600; display:block; margin-bottom:4px;">এখানে সব প্রশ্ন পেস্ট করো:</label>
-        <textarea id="newClassText" class="textarea-field" placeholder="ওপরের নিয়মে প্রশ্নগুলো এখানে পেস্ট করো..."></textarea>
+        <textarea id="newClassText" class="textarea-field" placeholder="প্রশ্নগুলো এখানে পেস্ট করো..."></textarea>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn primary" onclick="saveNewClass()">✅ ক্লাসটি সেভ করো</button>
+          <button class="btn primary" onclick="saveNewClass()">✅ তালিকায় যোগ করো</button>
+          <button class="btn" onclick="copyUpdatedHtml()">📋 সবার জন্য লাইভ কোড কপি করো</button>
           <button class="btn" onclick="showHome()">বাতিল করো</button>
         </div>
+        <p style="margin-top:10px; font-size:0.86rem; color:var(--muted);">
+          নোট: অন্য সবার ডিভাইসে নতুন ক্লাস দেখাতে <strong>"সবার জন্য লাইভ কোড কপি করো"</strong> চেপে GitHub-এর <code>index.html</code> ফাইলে পেস্ট করে Commit করলেই আপডেট হয়ে যাবে।
+        </p>
       </div>
     </section>
 
@@ -242,70 +234,92 @@
     </section>
   </div>
 
-  <script>
-    const STORAGE_KEY = "rakib_gk_zone_classes_v1";
+  <footer>
+    <button class="btn" style="padding: 4px 8px; font-size: 0.75rem; background: transparent; color: var(--muted);" onclick="unlockAdmin()">⚙️ অ্যাডমিন প্যানেল</button>
+  </footer>
 
-    const DEFAULT_CLASSES = [
+  <script id="gk-classes-data" type="application/json">
+[
+  {
+    "id": "class-1",
+    "title": "ক্লাস ১",
+    "subtitle": "সাধারণ জ্ঞান অনুশীলন প্যাক",
+    "questions": [
       {
-        id: "class-1",
-        title: "ক্লাস ১",
-        subtitle: "সাধারণ জ্ঞান অনুশীলন প্যাক",
-        questions: [
-          {
-            q: "১. বাংলাদেশের সংবিধানের মূলনীতি কয়টি?",
-            ref: "[নমুনা প্রশ্ন - ক্লাস ১]",
-            options: ["৩টি", "৪টি", "৫টি", "৬টি"],
-            answer: "৪টি"
-          },
-          {
-            q: "২. বাংলাদেশের জাতীয় সংসদের মোট আসন সংখ্যা কত?",
-            ref: "[নমুনা প্রশ্ন - ক্লাস ১]",
-            options: ["৩০০টি", "৩৩০টি", "৩৫০টি", "৩৬০টি"],
-            answer: "৩৫০টি"
-          }
-        ]
+        "q": "১. বাংলাদেশের সংবিধানের মূলনীতি কয়টি?",
+        "ref": "[নমুনা প্রশ্ন - ক্লাস ১]",
+        "options": ["৩টি", "৪টি", "৫টি", "৬টি"],
+        "answer": "৪টি"
       },
       {
-        id: "class-2",
-        title: "ক্লাস ২",
-        subtitle: "বাংলাদেশের জনপদ ও ভৌগোলিক পরিচিতি (নমুনা)",
-        questions: [
-          {
-            q: "১. বাংলাদেশের একমাত্র প্রবাল দ্বীপের নাম কী?",
-            ref: "[24 BCS / DU-D : 02-03]",
-            options: ["সেন্টমার্টিন", "মহেশখালী", "হাতিয়া", "সন্দ্বীপ"],
-            answer: "সেন্টমার্টিন"
-          },
-          {
-            q: "২. বাংলাদেশের সর্ব দক্ষিণের দ্বীপ কোনটি?",
-            ref: "[BSc Nursing : 23-24]",
-            options: ["সন্দ্বীপ", "মনপুরা দ্বীপ", "সেন্টমার্টিন দ্বীপ", "ছেঁড়া দ্বীপ"],
-            answer: "ছেঁড়া দ্বীপ"
-          },
-          {
-            q: "৩. বাংলার সর্বপ্রাচীন জনপদের নাম কী?",
-            ref: "[BCS: 44, 43, 41]",
-            options: ["পুণ্ড্র", "তাম্র", "গৌড়", "হরিকেল"],
-            answer: "পুণ্ড্র"
-          }
-        ]
+        "q": "২. বাংলাদেশের জাতীয় সংসদের মোট আসন সংখ্যা কত?",
+        "ref": "[নমুনা প্রশ্ন - ক্লাস ১]",
+        "options": ["৩০০টি", "৩৩০টি", "৩৫০টি", "৩৬০টি"],
+        "answer": "৩৫০টি"
       }
-    ];
+    ]
+  },
+  {
+    "id": "class-2",
+    "title": "ক্লাস ২",
+    "subtitle": "বাংলাদেশের জনপদ ও ভৌগোলিক পরিচিতি",
+    "questions": [
+      {
+        "q": "১. বাংলাদেশের একমাত্র প্রবাল দ্বীপের নাম কী?",
+        "ref": "[24 BCS / DU-D : 02-03]",
+        "options": ["সেন্টমার্টিন", "মহেশখালী", "হাতিয়া", "সন্দ্বীপ"],
+        "answer": "সেন্টমার্টিন"
+      },
+      {
+        "q": "২. বাংলাদেশের সর্ব দক্ষিণের দ্বীপ কোনটি?",
+        "ref": "[BSc Nursing : 23-24]",
+        "options": ["সন্দ্বীপ", "মনপুরা দ্বীপ", "সেন্টমার্টিন দ্বীপ", "ছেঁড়া দ্বীপ"],
+        "answer": "ছেঁড়া দ্বীপ"
+      },
+      {
+        "q": "৩. বাংলার সর্বপ্রাচীন জনপদের নাম কী?",
+        "ref": "[BCS: 44, 43, 41]",
+        "options": ["পুণ্ড্র", "তাম্র", "গৌড়", "হরিকেল"],
+        "answer": "পুণ্ড্র"
+      }
+    ]
+  }
+]
+  </script>
 
-    let classesData = loadClasses();
+  <script>
+    const ADMIN_PIN = "2171";
+    let isAdmin = false;
+    let classesData = JSON.parse(document.getElementById("gk-classes-data").textContent);
     let currentClass = null;
     let currentQuizOrder = [];
 
-    function loadClasses() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) return JSON.parse(saved);
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_CLASSES));
+    function updateAdminUI() {
+      document.getElementById("adminAddBtn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("adminExitBtn").classList.toggle("hidden", !isAdmin);
+      document.getElementById("statusBadge").textContent = isAdmin ? "অ্যাডমিন মোড সক্রিয়" : "পাবলিক ভিউ";
+      renderHome();
     }
 
-    function saveClassesToStorage() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(classesData));
+    function unlockAdmin() {
+      if (isAdmin) {
+        openAddClass();
+        return;
+      }
+      const pin = prompt("অ্যাডমিন পিন লেখো:");
+      if (pin === ADMIN_PIN) {
+        isAdmin = true;
+        updateAdminUI();
+        openAddClass();
+      } else if (pin !== null) {
+        alert("পিন সঠিক নয়!");
+      }
+    }
+
+    function exitAdmin() {
+      isAdmin = false;
+      updateAdminUI();
+      showHome();
     }
 
     function shuffleArray(arr) {
@@ -331,6 +345,7 @@
     }
 
     function openAddClass() {
+      if (!isAdmin) return;
       hideAllViews();
       document.getElementById("addClassView").classList.remove("hidden");
       document.getElementById("newClassTitle").value = `ক্লাস ${classesData.length + 1}`;
@@ -374,6 +389,7 @@
     }
 
     function saveNewClass() {
+      if (!isAdmin) return;
       const title = document.getElementById("newClassTitle").value.trim();
       const subtitle = document.getElementById("newClassSubtitle").value.trim() || "সাধারণ জ্ঞান অনুশীলন";
       const rawText = document.getElementById("newClassText").value.trim();
@@ -383,7 +399,7 @@
 
       const questions = parseQuestions(rawText);
       if (questions.length === 0) {
-        alert("প্রশ্নের ফরম্যাট ঠিকমতো মেলেনি! ওপরের উদাহরণ দেখে আবার পেস্ট করো।");
+        alert("প্রশ্নের ফরম্যাট ঠিকমতো মেলেনি! ফরম্যাট দেখে আবার পেস্ট করো।");
         return;
       }
 
@@ -393,16 +409,35 @@
         subtitle,
         questions
       });
-      saveClassesToStorage();
-      alert(`${title} সফলভাবে যোগ হয়েছে! মোট প্রশ্ন: ${questions.length}টি`);
+
+      alert(`${title} যুক্ত হয়েছে (${questions.length}টি প্রশ্ন)। অন্য সবার জন্য লাইভ করতে "সবার জন্য লাইভ কোড কপি করো" বাটনে ক্লিক করো।`);
       showHome();
     }
 
     function deleteClass(id) {
+      if (!isAdmin) return;
       if (!confirm("তুমি কি নিশ্চিত এই ক্লাসটি মুছে ফেলতে চাও?")) return;
       classesData = classesData.filter((c) => c.id !== id);
-      saveClassesToStorage();
       renderHome();
+    }
+
+    function copyUpdatedHtml() {
+      if (!isAdmin) return;
+      const wasAdmin = isAdmin;
+      isAdmin = false;
+      updateAdminUI();
+
+      document.getElementById("gk-classes-data").textContent = JSON.stringify(classesData, null, 2);
+      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+
+      navigator.clipboard.writeText(fullHtml).then(() => {
+        alert("আপডেটেড কোড কপি হয়েছে! GitHub-এর index.html ফাইলে পেস্ট করে Commit করে দাও।");
+      }).catch(() => {
+        alert("ক্লিপবোর্ডে কপি করা যায়নি; পেজ থেকে সোর্স কপি করে নাও।");
+      });
+
+      isAdmin = wasAdmin;
+      updateAdminUI();
     }
 
     function renderHome() {
@@ -412,6 +447,10 @@
       classesData.forEach((cls) => {
         const card = document.createElement("div");
         card.className = "class-card";
+        const deleteBtnHtml = isAdmin
+          ? `<button class="btn danger" onclick="deleteClass('${cls.id}')">মুছো</button>`
+          : "";
+
         card.innerHTML = `
           <div>
             <h2>${cls.title}</h2>
@@ -420,7 +459,7 @@
           </div>
           <div class="card-btns">
             <button class="btn primary" onclick="openClass('${cls.id}')">শুরু করো →</button>
-            <button class="btn danger" onclick="deleteClass('${cls.id}')">মুছো</button>
+            ${deleteBtnHtml}
           </div>
         `;
         grid.appendChild(card);
@@ -546,36 +585,6 @@
 
       document.getElementById("scoreBox").textContent =
         `তোমার স্কোর: ${total} এর মধ্যে ${correctCount} টি সঠিক হয়েছে!`;
-    }
-
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(classesData, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "rakib-gk-zone-backup.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function importBackup(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        try {
-          const imported = JSON.parse(e.target.result);
-          if (Array.isArray(imported)) {
-            classesData = imported;
-            saveClassesToStorage();
-            alert("ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!");
-            showHome();
-          }
-        } catch (err) {
-          alert("ফাইলটি সঠিক নয়!");
-        }
-      };
-      reader.readAsText(file);
     }
 
     renderHome();
