@@ -1,593 +1,694 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rakib's GK Zone</title>
-  <style>
-    :root {
-      --bg: #f4f7f5;
-      --surface: #ffffff;
-      --surface-alt: #eef5f0;
-      --text: #14221b;
-      --muted: #52665c;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --accent: #16a34a;
-      --border: #d5e2da;
-      --wrong: #dc2626;
-      --wrong-bg: #fef2f2;
-      --right-bg: #f0fdf4;
-      --shadow: 0 8px 24px rgba(15, 118, 110, 0.08);
-      --radius: 14px;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: "Hind Siliguri", "SolaimanLipi", system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding-bottom: 60px;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 26px 18px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    header h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; }
-    header p { margin-top: 6px; font-size: 0.96rem; opacity: 0.92; }
-
-    .container { max-width: 920px; margin: 22px auto 0; padding: 0 16px; }
-
-    .topbar {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      justify-content: space-between; align-items: center;
-      background: var(--surface); padding: 14px 16px;
-      border-radius: var(--radius); border: 1px solid var(--border);
-      box-shadow: var(--shadow); margin-bottom: 20px;
-    }
-
-    .btn {
-      border: none; background: var(--surface-alt); color: var(--text);
-      padding: 9px 15px; border-radius: 10px; font-size: 0.92rem;
-      font-weight: 600; cursor: pointer; transition: 0.2s ease; font-family: inherit;
-    }
-    .btn:hover { background: #dff0e5; }
-    .btn.primary { background: var(--primary); color: #fff; }
-    .btn.primary:hover { background: var(--primary-dark); }
-    .btn.active { background: var(--accent); color: #fff; }
-    .btn.danger { background: #fee2e2; color: #b91c1c; }
-    .btn.danger:hover { background: #fecaca; }
-
-    .class-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .class-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-    }
-    .class-card h2 { font-size: 1.3rem; color: var(--primary-dark); }
-    .class-card .meta { font-size: 0.9rem; color: var(--muted); }
-    .card-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-
-    .mode-switch { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-
-    .search-box, .input-field, .textarea-field {
-      width: 100%; padding: 11px 14px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface);
-      font-size: 0.98rem; font-family: inherit; margin-bottom: 12px;
-    }
-    .textarea-field { min-height: 210px; resize: vertical; line-height: 1.5; }
-
-    .panel {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-    .panel h3 { color: var(--primary-dark); margin-bottom: 10px; font-size: 1.2rem; }
-    .help-box {
-      background: var(--surface-alt); border: 1px solid var(--border);
-      border-radius: 10px; padding: 12px 14px; font-size: 0.9rem;
-      margin-bottom: 14px; color: #1f3329;
-    }
-    .help-box pre {
-      background: #fff; padding: 8px 10px; border-radius: 8px;
-      margin-top: 6px; overflow-x: auto; font-size: 0.85rem; border: 1px solid var(--border);
-    }
-
-    .q-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px;
-      box-shadow: var(--shadow);
-    }
-    .q-title { font-size: 1.06rem; font-weight: 700; margin-bottom: 4px; }
-    .q-ref {
-      font-size: 0.84rem; color: var(--muted); background: var(--surface-alt);
-      display: inline-block; padding: 2px 10px; border-radius: 999px; margin-bottom: 12px;
-    }
-
-    .options-list {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 8px; margin-bottom: 10px;
-    }
-    .opt-item {
-      padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border);
-      background: #fafcfb; font-size: 0.95rem;
-    }
-    .ans-badge {
-      margin-top: 8px; padding: 8px 12px; border-radius: 9px;
-      background: var(--right-bg); color: #166534; font-weight: 700;
-      font-size: 0.94rem; border: 1px solid #bbf7d0;
-    }
-
-    .quiz-option {
-      display: flex; align-items: center; gap: 8px; padding: 10px 12px;
-      border-radius: 9px; border: 1px solid var(--border); background: #fff;
-      cursor: pointer; font-size: 0.95rem;
-    }
-    .quiz-option:hover { background: var(--surface-alt); }
-    .quiz-option.correct { background: var(--right-bg); border-color: #22c55e; color: #14532d; font-weight: 600; }
-    .quiz-option.wrong { background: var(--wrong-bg); border-color: #ef4444; color: #7f1d1d; }
-
-    .quiz-footer {
-      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
-      justify-content: space-between; background: var(--surface);
-      padding: 16px 20px; border-radius: var(--radius);
-      border: 1px solid var(--border); box-shadow: var(--shadow); margin-top: 18px;
-    }
-    .score-box { font-size: 1.08rem; font-weight: 700; color: var(--primary-dark); }
-    .hidden { display: none !important; }
-    footer { text-align: center; margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Rakib's GK Zone</h1>
-    <p>সাধারণ জ্ঞান অনুশীলন ও কুইজ প্ল্যাটফর্ম</p>
-  </header>
-
-  <div class="container">
-    <div class="topbar">
-      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-        <button class="btn primary" onclick="showHome()">🏠 সব ক্লাস</button>
-        <button id="adminAddBtn" class="btn active hidden" onclick="openAddClass()">➕ নতুন ক্লাস যোগ করো</button>
-        <button id="adminExitBtn" class="btn hidden" onclick="exitAdmin()">🔒 অ্যাডমিন লক করো</button>
-      </div>
-      <div id="statusBadge" style="font-size:0.88rem; color:var(--muted); font-weight:600;">
-        পাবলিক ভিউ
-      </div>
-    </div>
-
-    <!-- Home View -->
-    <section id="homeView">
-      <div id="classGrid" class="class-grid"></div>
-    </section>
-
-    <!-- Add Class View (Admin Only) -->
-    <section id="addClassView" class="hidden">
-      <div class="panel">
-        <h3>➕ নতুন ক্লাস তৈরি করো</h3>
-        <label style="font-weight:600; display:block; margin-bottom:4px;">ক্লাসের নাম:</label>
-        <input id="newClassTitle" class="input-field" placeholder="যেমন: ক্লাস ৩" />
-
-        <label style="font-weight:600; display:block; margin-bottom:4px;">টপিক বা ছোট বিবরণ:</label>
-        <input id="newClassSubtitle" class="input-field" placeholder="যেমন: বাংলাদেশের নদী ও নদ-নদী (৫০টি MCQ)" />
-
-        <div class="help-box">
-          <strong>প্রশ্ন পেস্ট করার ফরম্যাট:</strong>
-          <pre>১. বাংলাদেশের দীর্ঘতম নদী কোনটি?
-[৪০তম বিসিএস]
-মেঘনা
-পদ্মা
-যমুনা
-ব্রহ্মপুত্র
-উত্তর: মেঘনা</pre>
-        </div>
-
-        <label style="font-weight:600; display:block; margin-bottom:4px;">এখানে সব প্রশ্ন পেস্ট করো:</label>
-        <textarea id="newClassText" class="textarea-field" placeholder="প্রশ্নগুলো এখানে পেস্ট করো..."></textarea>
-
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn primary" onclick="saveNewClass()">✅ তালিকায় যোগ করো</button>
-          <button class="btn" onclick="copyUpdatedHtml()">📋 সবার জন্য লাইভ কোড কপি করো</button>
-          <button class="btn" onclick="showHome()">বাতিল করো</button>
-        </div>
-        <p style="margin-top:10px; font-size:0.86rem; color:var(--muted);">
-          নোট: অন্য সবার ডিভাইসে নতুন ক্লাস দেখাতে <strong>"সবার জন্য লাইভ কোড কপি করো"</strong> চেপে GitHub-এর <code>index.html</code> ফাইলে পেস্ট করে Commit করলেই আপডেট হয়ে যাবে।
-        </p>
-      </div>
-    </section>
-
-    <!-- Class View -->
-    <section id="classView" class="hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <h2 id="activeClassLabel" style="color:var(--primary-dark);"></h2>
-      </div>
-      <div class="mode-switch">
-        <button id="studyTabBtn" class="btn active" onclick="switchMode('study')">📖 পড়ার অংশ (উত্তরসহ)</button>
-        <button id="quizTabBtn" class="btn" onclick="switchMode('quiz')">📝 কুইজ পরীক্ষা</button>
-        <button id="shuffleQuizBtn" class="btn hidden" onclick="renderQuiz()">🔀 নতুন করে শাফেল করো</button>
-      </div>
-
-      <div id="studySection">
-        <input type="text" id="searchInput" class="search-box" placeholder="প্রশ্ন বা টপিক লিখে খুঁজো..." oninput="renderStudy()" />
-        <div id="studyList"></div>
-      </div>
-
-      <div id="quizSection" class="hidden">
-        <div id="quizList"></div>
-        <div class="quiz-footer">
-          <button class="btn primary" onclick="submitQuiz()">✅ ফলাফল দেখো</button>
-          <div id="scoreBox" class="score-box"></div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <footer>
-    <button class="btn" style="padding: 4px 8px; font-size: 0.75rem; background: transparent; color: var(--muted);" onclick="unlockAdmin()">⚙️ অ্যাডমিন প্যানেল</button>
-  </footer>
-
-  <script id="gk-classes-data" type="application/json">
-[
-  {
-    "id": "class-1",
-    "title": "ক্লাস ১",
-    "subtitle": "সাধারণ জ্ঞান অনুশীলন প্যাক",
-    "questions": [
-      {
-        "q": "১. বাংলাদেশের সংবিধানের মূলনীতি কয়টি?",
-        "ref": "[নমুনা প্রশ্ন - ক্লাস ১]",
-        "options": ["৩টি", "৪টি", "৫টি", "৬টি"],
-        "answer": "৪টি"
-      },
-      {
-        "q": "২. বাংলাদেশের জাতীয় সংসদের মোট আসন সংখ্যা কত?",
-        "ref": "[নমুনা প্রশ্ন - ক্লাস ১]",
-        "options": ["৩০০টি", "৩৩০টি", "৩৫০টি", "৩৬০টি"],
-        "answer": "৩৫০টি"
-      }
-    ]
-  },
-  {
-    "id": "class-2",
-    "title": "ক্লাস ২",
-    "subtitle": "বাংলাদেশের জনপদ ও ভৌগোলিক পরিচিতি",
-    "questions": [
-      {
-        "q": "১. বাংলাদেশের একমাত্র প্রবাল দ্বীপের নাম কী?",
-        "ref": "[24 BCS / DU-D : 02-03]",
-        "options": ["সেন্টমার্টিন", "মহেশখালী", "হাতিয়া", "সন্দ্বীপ"],
-        "answer": "সেন্টমার্টিন"
-      },
-      {
-        "q": "২. বাংলাদেশের সর্ব দক্ষিণের দ্বীপ কোনটি?",
-        "ref": "[BSc Nursing : 23-24]",
-        "options": ["সন্দ্বীপ", "মনপুরা দ্বীপ", "সেন্টমার্টিন দ্বীপ", "ছেঁড়া দ্বীপ"],
-        "answer": "ছেঁড়া দ্বীপ"
-      },
-      {
-        "q": "৩. বাংলার সর্বপ্রাচীন জনপদের নাম কী?",
-        "ref": "[BCS: 44, 43, 41]",
-        "options": ["পুণ্ড্র", "তাম্র", "গৌড়", "হরিকেল"],
-        "answer": "পুণ্ড্র"
-      }
-    ]
-  }
-]
-  </script>
-
-  <script>
-    const ADMIN_PIN = "2171";
-    let isAdmin = false;
-    let classesData = JSON.parse(document.getElementById("gk-classes-data").textContent);
-    let currentClass = null;
-    let currentQuizOrder = [];
-
-    function updateAdminUI() {
-      document.getElementById("adminAddBtn").classList.toggle("hidden", !isAdmin);
-      document.getElementById("adminExitBtn").classList.toggle("hidden", !isAdmin);
-      document.getElementById("statusBadge").textContent = isAdmin ? "অ্যাডমিন মোড সক্রিয়" : "পাবলিক ভিউ";
-      renderHome();
-    }
-
-    function unlockAdmin() {
-      if (isAdmin) {
-        openAddClass();
-        return;
-      }
-      const pin = prompt("অ্যাডমিন পিন লেখো:");
-      if (pin === ADMIN_PIN) {
-        isAdmin = true;
-        updateAdminUI();
-        openAddClass();
-      } else if (pin !== null) {
-        alert("পিন সঠিক নয়!");
-      }
-    }
-
-    function exitAdmin() {
-      isAdmin = false;
-      updateAdminUI();
-      showHome();
-    }
-
-    function shuffleArray(arr) {
-      const copy = [...arr];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    function hideAllViews() {
-      document.getElementById("homeView").classList.add("hidden");
-      document.getElementById("addClassView").classList.add("hidden");
-      document.getElementById("classView").classList.add("hidden");
-    }
-
-    function showHome() {
-      currentClass = null;
-      hideAllViews();
-      document.getElementById("homeView").classList.remove("hidden");
-      renderHome();
-    }
-
-    function openAddClass() {
-      if (!isAdmin) return;
-      hideAllViews();
-      document.getElementById("addClassView").classList.remove("hidden");
-      document.getElementById("newClassTitle").value = `ক্লাস ${classesData.length + 1}`;
-      document.getElementById("newClassSubtitle").value = "";
-      document.getElementById("newClassText").value = "";
-    }
-
-    function parseQuestions(rawText) {
-      const blocks = rawText.trim().split(/\n\s*\n/);
-      const parsed = [];
-
-      blocks.forEach((block) => {
-        const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
-        if (lines.length < 3) return;
-
-        let q = lines[0];
-        let ref = "[GK ক্লাস]";
-        let idx = 1;
-
-        if (lines[1].startsWith("[") && lines[1].endsWith("]")) {
-          ref = lines[1];
-          idx = 2;
-        }
-
-        let answer = "";
-        const options = [];
-        for (let i = idx; i < lines.length; i++) {
-          if (lines[i].startsWith("উত্তর:") || lines[i].toLowerCase().startsWith("ans:")) {
-            answer = lines[i].replace(/^(উত্তর:|ans:)/i, "").trim();
-          } else {
-            options.push(lines[i].replace(/^(\([A-Da-dক-ঘ]\)|[A-Da-dক-ঘ][\.\)])\s*/, "").trim());
-          }
-        }
-
-        if (options.length >= 2 && answer) {
-          parsed.push({ q, ref, options, answer });
-        }
-      });
-
-      return parsed;
-    }
-
-    function saveNewClass() {
-      if (!isAdmin) return;
-      const title = document.getElementById("newClassTitle").value.trim();
-      const subtitle = document.getElementById("newClassSubtitle").value.trim() || "সাধারণ জ্ঞান অনুশীলন";
-      const rawText = document.getElementById("newClassText").value.trim();
-
-      if (!title) { alert("ক্লাসের নাম লেখো!"); return; }
-      if (!rawText) { alert("প্রশ্নগুলো পেস্ট করো!"); return; }
-
-      const questions = parseQuestions(rawText);
-      if (questions.length === 0) {
-        alert("প্রশ্নের ফরম্যাট ঠিকমতো মেলেনি! ফরম্যাট দেখে আবার পেস্ট করো।");
-        return;
-      }
-
-      classesData.push({
-        id: "class-" + Date.now(),
-        title,
-        subtitle,
-        questions
-      });
-
-      alert(`${title} যুক্ত হয়েছে (${questions.length}টি প্রশ্ন)। অন্য সবার জন্য লাইভ করতে "সবার জন্য লাইভ কোড কপি করো" বাটনে ক্লিক করো।`);
-      showHome();
-    }
-
-    function deleteClass(id) {
-      if (!isAdmin) return;
-      if (!confirm("তুমি কি নিশ্চিত এই ক্লাসটি মুছে ফেলতে চাও?")) return;
-      classesData = classesData.filter((c) => c.id !== id);
-      renderHome();
-    }
-
-    function copyUpdatedHtml() {
-      if (!isAdmin) return;
-      const wasAdmin = isAdmin;
-      isAdmin = false;
-      updateAdminUI();
-
-      document.getElementById("gk-classes-data").textContent = JSON.stringify(classesData, null, 2);
-      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-
-      navigator.clipboard.writeText(fullHtml).then(() => {
-        alert("আপডেটেড কোড কপি হয়েছে! GitHub-এর index.html ফাইলে পেস্ট করে Commit করে দাও।");
-      }).catch(() => {
-        alert("ক্লিপবোর্ডে কপি করা যায়নি; পেজ থেকে সোর্স কপি করে নাও।");
-      });
-
-      isAdmin = wasAdmin;
-      updateAdminUI();
-    }
-
-    function renderHome() {
-      const grid = document.getElementById("classGrid");
-      grid.innerHTML = "";
-
-      classesData.forEach((cls) => {
-        const card = document.createElement("div");
-        card.className = "class-card";
-        const deleteBtnHtml = isAdmin
-          ? `<button class="btn danger" onclick="deleteClass('${cls.id}')">মুছো</button>`
-          : "";
-
-        card.innerHTML = `
-          <div>
-            <h2>${cls.title}</h2>
-            <p class="meta">${cls.subtitle}</p>
-            <p class="meta" style="margin-top:6px;">মোট প্রশ্ন: <strong>${cls.questions.length}টি</strong></p>
-          </div>
-          <div class="card-btns">
-            <button class="btn primary" onclick="openClass('${cls.id}')">শুরু করো →</button>
-            ${deleteBtnHtml}
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function openClass(classId) {
-      currentClass = classesData.find((c) => c.id === classId);
-      if (!currentClass) return;
-
-      hideAllViews();
-      document.getElementById("activeClassLabel").textContent = currentClass.title;
-      document.getElementById("classView").classList.remove("hidden");
-      document.getElementById("searchInput").value = "";
-      switchMode("study");
-    }
-
-    function switchMode(mode) {
-      const studyTabBtn = document.getElementById("studyTabBtn");
-      const quizTabBtn = document.getElementById("quizTabBtn");
-      const shuffleBtn = document.getElementById("shuffleQuizBtn");
-      const studySec = document.getElementById("studySection");
-      const quizSec = document.getElementById("quizSection");
-
-      if (mode === "study") {
-        studyTabBtn.classList.add("active"); quizTabBtn.classList.remove("active");
-        shuffleBtn.classList.add("hidden");
-        studySec.classList.remove("hidden"); quizSec.classList.add("hidden");
-        renderStudy();
-      } else {
-        quizTabBtn.classList.add("active"); studyTabBtn.classList.remove("active");
-        shuffleBtn.classList.remove("hidden");
-        quizSec.classList.remove("hidden"); studySec.classList.add("hidden");
-        renderQuiz();
-      }
-    }
-
-    function renderStudy() {
-      const list = document.getElementById("studyList");
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      list.innerHTML = "";
-
-      const filtered = currentClass.questions.filter(
-        (item) =>
-          item.q.toLowerCase().includes(query) ||
-          item.ref.toLowerCase().includes(query) ||
-          item.answer.toLowerCase().includes(query)
-      );
-
-      if (filtered.length === 0) {
-        list.innerHTML = `<div class="q-card"><p>কোনো প্রশ্ন পাওয়া যায়নি।</p></div>`;
-        return;
-      }
-
-      const labels = ["(A)", "(B)", "(C)", "(D)"];
-      filtered.forEach((item) => {
-        const card = document.createElement("div");
-        card.className = "q-card";
-        const optsHtml = item.options
-          .map((opt, idx) => `<div class="opt-item">${labels[idx] || ""} ${opt}</div>`)
-          .join("");
-        card.innerHTML = `
-          <div class="q-title">${item.q}</div>
-          <div class="q-ref">${item.ref}</div>
-          <div class="options-list">${optsHtml}</div>
-          <div class="ans-badge">সঠিক উত্তর: ${item.answer}</div>
-        `;
-        list.appendChild(card);
-      });
-    }
-
-    function renderQuiz() {
-      const quizList = document.getElementById("quizList");
-      document.getElementById("scoreBox").textContent = "";
-      quizList.innerHTML = "";
-
-      currentQuizOrder = shuffleArray(currentClass.questions).map((item) => ({
-        ...item,
-        shuffledOptions: shuffleArray(item.options)
-      }));
-
-      const labels = ["(A)", "(B)", "(C)", "(D)"];
-      currentQuizOrder.forEach((qItem, qIdx) => {
-        const card = document.createElement("div");
-        card.className = "q-card";
-        card.dataset.qIndex = qIdx;
-
-        const optsHtml = qItem.shuffledOptions
-          .map((opt, oIdx) => `
-            <label class="quiz-option" data-opt="${encodeURIComponent(opt)}">
-              <input type="radio" name="quiz_q_${qIdx}" value="${encodeURIComponent(opt)}" />
-              <span>${labels[oIdx] || ""} ${opt}</span>
-            </label>
-          `).join("");
-
-        card.innerHTML = `
-          <div class="q-title">${qIdx + 1}. ${qItem.q.replace(/^[০-৯0-9]+\.\s*/, "")}</div>
-          <div class="q-ref">${qItem.ref}</div>
-          <div class="options-list">${optsHtml}</div>
-        `;
-        quizList.appendChild(card);
-      });
-    }
-
-    function submitQuiz() {
-      let correctCount = 0;
-      const total = currentQuizOrder.length;
-
-      currentQuizOrder.forEach((qItem, qIdx) => {
-        const card = document.querySelector(`.q-card[data-q-index="${qIdx}"]`);
-        const selectedInput = card.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
-        const selectedVal = selectedInput ? decodeURIComponent(selectedInput.value) : null;
-
-        card.querySelectorAll(".quiz-option").forEach((labelEl) => {
-          labelEl.classList.remove("correct", "wrong");
-          const optVal = decodeURIComponent(labelEl.dataset.opt);
-          if (optVal === qItem.answer) labelEl.classList.add("correct");
-          else if (selectedVal && optVal === selectedVal && optVal !== qItem.answer) labelEl.classList.add("wrong");
-        });
-
-        if (selectedVal === qItem.answer) correctCount++;
-      });
-
-      document.getElementById("scoreBox").textContent =
-        `তোমার স্কোর: ${total} এর মধ্যে ${correctCount} টি সঠিক হয়েছে!`;
-    }
-
-    renderHome();
-  </script>
-</body>
-</html>
+১. সড়ক পথে সংক্ষিপ্ত দূরত্বে টেকনাফ থেকে তেতুলিয়া যেতে হলে নিচের কোন জেলাটি অতিক্রম করতে হবে?
+[MBBS : 24-25]
+নওগাঁ
+লক্ষ্মীপুর
+কুড়িগ্রাম
+সিরাজগঞ্জ
+উত্তর: সিরাজগঞ্জ
+
+২. আয়তনে বাংলাদেশের ক্ষুদ্রতম জেলা কোনটি?
+[BDS : 24-25]
+রাজবাড়ী
+ভোলা
+মেহেরপুর
+নারায়ণগঞ্জ
+উত্তর: নারায়ণগঞ্জ
+
+৩. বাংলাদেশের সীমান্তবর্তী দেশ কোন দুইটি?
+[Diploma & Midwifery Nursing: 23-24]
+ভারত ও মায়ানমার
+ভারত ও ভুটান
+ভারত ও নেপাল
+ভারত ও পাকিস্তান
+উত্তর: ভারত ও মায়ানমার
+
+৪. বাংলাদেশের সবচেয়ে দক্ষিণের জেলা কোনটি?
+[Nursing : 22-23]
+ভোলা
+চট্টগ্রাম
+পটুয়াখালী
+কক্সবাজার
+উত্তর: কক্সবাজার
+
+৫. আয়তন অনুযায়ী বাংলাদেশের বৃহত্তম ও ক্ষুদ্রতম জেলা কোন দুটি?
+[MBBS : 21-22]
+ঢাকা ও বগুড়া
+নোয়াখালী ও সাতক্ষীরা
+চট্টগ্রাম ও পঞ্চগড়
+রাঙ্গামাটি ও নারায়ণগঞ্জ
+উত্তর: রাঙ্গামাটি ও নারায়ণগঞ্জ
+
+৬. বাংলাদেশ ও ভারতের মোট ছিটমহল সংখ্যা কত ছিল?
+[BDS: 19-20]
+172
+162
+152
+142
+উত্তর: 162
+
+৭. আয়তনে বাংলাদেশের সবচেয়ে বড় জেলা কোনটি?
+[45th BCS]
+রাঙ্গামাটি
+বরিশাল
+চট্টগ্রাম
+ময়মনসিংহ
+উত্তর: রাঙ্গামাটি
+
+৮. মিয়ানমারের সাথে বাংলাদেশের কয়টি জেলার সীমান্ত রয়েছে?
+[38th BCS; BSMRSTU-G: 19-20]
+২টি
+৩টি
+৪টি
+৫টি
+উত্তর: ৩টি
+
+৯. ব-দ্বীপ পরিকল্পনা ২১০০-এ কয়টি ভৌগোলিক হটস্পট নির্ধারণ করা হয়েছে?
+[46th BCS]
+৬
+৭
+৮
+৯
+উত্তর: ৬
+
+১০. বাংলাদেশ এবং মিয়ানমারের মধ্যে সমুদ্রসীমা বিরোধ কোন সংস্থার মাধ্যমে নিষ্পত্তি হয়?
+[38th BCS]
+Permanent Court of Justice
+International Tribunal for the Law of the sea
+International Court of Justice
+Permanent Court of Arbitration
+উত্তর: International Tribunal for the Law of the sea
+
+১১. 'বাংলাদেশ ডেল্টা প্ল্যান' এর সময়সীমা কত সাল পর্যন্ত?
+[বস্ত্র অধিদপ্তর, অফিস সহায়ক, '২৪]
+২০৫০
+২১০০
+২০৭৫
+২১২৫
+উত্তর: ২১০০
+
+১২. নিচের কোনটি ব্লু অর্থনীতির সাথে সম্পর্কিত?
+[DU-B : 24-25]
+বনজ সম্পদ
+খনিজ সম্পদ
+মৎস্য সম্পদ
+সমুদ্র সম্পদ
+উত্তর: সমুদ্র সম্পদ
+
+১৩. 'বাংলাদেশ ডেল্টা প্ল্যান ২১০০' প্রণয়নে কারিগরি সহায়তা প্রদানকারী দেশ কোনটি?
+[DU-B : 23-24]
+যুক্তরাজ্য
+চীন
+নেদারল্যান্ডস
+জার্মানি
+উত্তর: নেদারল্যান্ডস
+
+১৪. বাংলাদেশ ও ভারতের মধ্যে সমুদ্রসীমার মীমাংসা হয়েছে কোন আদালতে?
+[DU-D : 15-16]
+স্থায়ী সালিশি আদালত
+সমুদ্রসীমা বিষয়ক আন্তর্জাতিক ট্রাইব্যুনাল
+আন্তর্জাতিক বিচার আদালত
+বিশেষ সালিশি আদালত
+উত্তর: স্থায়ী সালিশি আদালত
+
+১৫. Which international organization resolved the Bangladesh-Myanmar maritime dispute?
+[BUP-FSSS : 24-25]
+International Court of Justice (ICJ)
+International Maritime Organization (IMO)
+United Nations (UN)
+International Tribunal for the Law of the Sea (ITLOS)
+উত্তর: International Tribunal for the Law of the Sea (ITLOS)
+
+১৬. 'ব-দ্বীপ পরিকল্পনা ২১০০'-এর সাথে সম্পর্কিত-
+[DU-7, B : 23-24]
+জলবায়ু পরিবর্তন
+ভূ-রাজনীতি
+গ্রিনহাউজ প্রতিক্রিয়া
+বন্যপ্রাণী সংরক্ষণ
+উত্তর: জলবায়ু পরিবর্তন
+
+১৭. উপকূল হতে বাংলাদেশের অর্থনৈতিক সমুদ্রসীমা কতো নটিক্যাল মাইল?
+[JU- A : 20-21]
+200
+250
+209
+410
+উত্তর: 200
+
+১৮. বাংলাদেশের নিচের কোন জেলা সমতল থেকে সবচেয়ে উঁচুতে অবস্থিত?
+[Nursing : 22-23]
+খুলনা
+বরিশাল
+বগুড়া
+দিনাজপুর
+উত্তর: দিনাজপুর
+
+১৯. বাংলাদেশে বার্ষিক গড় তাপমাত্রা কত?
+[Nursing : 22-23]
+৩০° সেঃ
+২৫° সেঃ
+২৬° সেঃ
+২৭° সেঃ
+উত্তর: ২৬° সেঃ
+
+২০. বাংলাদেশের কোন জেলায় সবচেয়ে বেশি বৃষ্টিপাত হয়?
+[Nursing : 22-23]
+নাটোর
+রংপুর
+সিলেট
+বরিশাল
+উত্তর: সিলেট
+
+২১. ভূতাত্ত্বিকভাবে বাংলাদেশের সবচেয়ে পুরাতন ভূমিরূপ গঠিত হয়:
+[38th BCS; JU-C: 19-20]
+টারশিয়ারি যুগে
+প্লাইস্টোসিন যুগে
+কোয়াটারনারি যুগে
+সাম্প্রতিককালে
+উত্তর: টারশিয়ারি যুগে
+
+২২. নিচের কোন জেলাতে প্লাইস্টোসিন চত্বরভূমি রয়েছে-
+[45th BCS: JU-C: 19-20]
+চাঁদপুর
+পিরোজপুর
+মাদারীপুর
+গাজীপুর
+উত্তর: গাজীপুর
+
+২৩. অবস্থান অনুসারে বাংলাদেশের টারশিয়ারি পাহাড়কে কত ভাগে ভাগ করা হয়?
+[37th BCS]
+২ ভাগে
+৪ ভাগে
+৫ ভাগে
+৮ ভাগে
+উত্তর: ২ ভাগে
+
+২৪. বরেন্দ্রভূমি হলো-
+[মাধ্যমিক বিদ্যালয় সহকারী শিক্ষক, ১১]
+সাম্প্রতিককালের প্লাবন সমভূমি
+টারশিয়ারি যুগের পাহাড়
+প্লাইস্টোসিনকালের সোপান
+পাদদেশিয় পলল সমভূমি
+উত্তর: প্লাইস্টোসিনকালের সোপান
+
+২৫. ময়মনসিংহ ও টাঙ্গাইল জেলার উঁচু ভূমিকে বলে-
+[প্রাথমিক প্রধান শিক্ষক (রাজশাহী বিভাগ), ০৮]
+বরেন্দ্রভূমি
+মধুপুরের গড়
+ভাওয়াল গড়
+কোনোটিই নয়
+উত্তর: মধুপুরের গড়
+
+২৬. বাংলাদেশের জলবায়ুর নাম কী?
+[38th BCS; RU- B : 05-06]
+নাতিশীতোষ্ণ
+নিরক্ষীয়
+ক্রান্তীয়
+ক্রান্তীয় মৌসুমি
+উত্তর: ক্রান্তীয় মৌসুমি
+
+২৭. বাংলাদেশের উষ্ণতম মাস কোনটি?
+[JU-B : 23-24]
+মার্চ
+এপ্রিল
+জুলাই
+আগস্ট
+উত্তর: এপ্রিল
+
+২৮. কোন সময়ে বাংলাদেশে বায়ুর আর্দ্রতা কম থাকে?
+[CU- B1 : 23-24]
+শীতকালে
+বর্ষাকালে
+শরৎকালে
+হেমন্তকালে
+উত্তর: শীতকালে
+
+২৯. বাংলাদেশে বার্ষিক গড় বৃষ্টিপাতের পরিমাণ কত মিলিমিটার?
+[CU-B : 21-22]
+২১০০
+২২০০
+২৩০০
+২৪০০
+উত্তর: ২৩০০
+
+৩০. লালমাই পাহাড় কোথায় অবস্থিত?
+[CU B : 21-22; BHEC: 19-20]
+কুমিল্লা
+চট্টগ্রাম
+দিনাজপুর
+বগুড়া
+উত্তর: কুমিল্লা
+
+৩১. বাংলাদেশের কোন এলাকায় ভূমিরূপ লাল রঙের মৃত্তিকা বিশিষ্ট?
+[JU-C: 14-15]
+পাবনা
+যশোর
+চট্টগ্রাম
+বগুড়া
+উত্তর: বগুড়া
+
+৩২. বাংলাদেশের সর্বোচ্চ বৃষ্টিপাত হয় কোন এলাকায়?
+[JU- A : 20-21; RU- B 07-08]
+শ্রীমঙ্গলের লালাখালে
+নাটোরের লালপুরে
+কক্সবাজারের টেকনাফে
+ভোলার হাতিয়ায়
+উত্তর: শ্রীমঙ্গলের লালাখালে
+
+৩৩. বাংলাদেশের কোন অঞ্চল খরাপ্রবণ?
+[BRUR-A: 19-20]
+উত্তরাঞ্চল
+উত্তর-পশ্চিমাঞ্চল
+দক্ষিণ-পূর্বাঞ্চল
+দক্ষিণাঞ্চল
+উত্তর: উত্তর-পশ্চিমাঞ্চল
+
+৩৪. নিচের কোনটি বাংলাদেশের সবচেয়ে প্রাচীন ভূমিরূপ নয়?
+[JU-C : 14-15]
+লালমাই পাহাড়
+বরেন্দ্রভূমি
+পলল ভূমি
+সবগুলো
+উত্তর: সবগুলো
+
+৩৫. বাংলাদেশের ভূ-গঠন কোনটি দ্বারা প্রভাবিত নয়?
+[JU-C : 14-15]
+পললায়ন
+অগ্ন্যুৎপাত
+অবনমন
+সবগুলো
+উত্তর: অগ্ন্যুৎপাত
+
+৩৬. নিচের কোনটি বাংলাদেশের সাম্প্রতিককালে গড়ে ওঠা ভূমিরূপ?
+[JU-C : 14-15]
+লালমাই পাহাড়
+বরেন্দ্রভূমি
+তিস্তা পলল ভূমি
+দক্ষিণ উপকূলীয় সমভূমি
+উত্তর: তিস্তা পলল ভূমি
+
+৩৭. বাংলাদেশের কোন এলাকায় সবচেয়ে কম উচ্চতার পাহাড় শ্রেণি দেখা যায়?
+[JU-C : 14-15]
+সীতাকুণ্ড
+সিলেট-হবিগঞ্জ
+পার্বত্য চট্টগ্রাম
+ময়মনসিংহ-শেরপুর
+উত্তর: সিলেট-হবিগঞ্জ
+
+৩৮. প্লাইস্টোসিন চত্বর কোথায়?
+[JU-B : 13-14]
+সিলেট
+মধুপুর
+বান্দরবান
+সুন্দরবন
+উত্তর: মধুপুর
+
+৩৯. বাংলাদেশে শীতকালে কম বৃষ্টিপাত হয়-
+[RU-A : 07-08]
+উত্তর-পূর্ব শুষ্ক মৌসুমি বায়ুর প্রভাবে
+সমুদ্র বায়ুর প্রভাবে
+দক্ষিণ-পশ্চিম মৌসুমি বায়ুর প্রভাবে
+নিরক্ষীয় বায়ুর প্রভাবে
+উত্তর: উত্তর-পূর্ব শুষ্ক মৌসুমি বায়ুর প্রভাবে
+
+৪০. বাংলাদেশে বার্ষিক সর্বোচ্চ গড় বৃষ্টিপাত নিম্নের কোন স্টেশনে রেকর্ড করা হয়?
+সিলেট
+টেকনাফ
+কক্সবাজার
+সন্দ্বীপ
+উত্তর: সিলেট
+
+৪১. বাংলাদেশের উষ্ণতম স্থানের নাম কী?
+[36th BCS; ১৭তম প্রভাষক নিবন্ধন, কলেজ পর্যায়,'২২]
+পুটিয়া, রাজশাহী
+নাচোল, চাঁপাইনবাবগঞ্জ
+লালপুর, নাটোর
+ঈশ্বরদী, পাবনা
+উত্তর: লালপুর, নাটোর
+
+৪২. বাংলাদেশে কালবৈশাখী ঝড় কখন হয়?
+[35th BCS]
+মৌসুমি বায়ু ঋতুতে
+শীতকালে
+মৌসুমি বায়ু ঋতুর পরবর্তী সময়ে
+প্রাক-মৌসুমি বায়ু ঋতুতে
+উত্তর: প্রাক-মৌসুমি বায়ু ঋতুতে
+
+৪৩. SPARRSO কোন মন্ত্রণালয়ের অধীনে?
+[26th BCS; DU-D : 01-02]
+শিল্প
+শিক্ষা
+পরিবেশ
+প্রতিরক্ষা
+উত্তর: প্রতিরক্ষা
+
+৪৪. বাংলাদেশে বছরের দীর্ঘতম দিন-
+[সেকেন্ডারি এডুকেশন সেক্টর ইনভেস্টমেন্ট প্রোগ্রাম '১৫]
+২২ জুলাই
+২০ জুন
+২২ জুন
+২১ জুন
+উত্তর: ২১ জুন
+
+৪৫. কোন কোন মাসে কাল-বৈশাখী ঝড় হয়?
+[খাদ্য অধিদপ্তরের সহকারী উপ-খাদ্য পরিদর্শক, ০৯]
+ফাল্গুন-চৈত্র
+চৈত্র-বৈশাখ
+বৈশাখ-জ্যৈষ্ঠ
+বৈশাখ
+উত্তর: চৈত্র-বৈশাখ
+
+৪৬. বাংলাদেশের আবহাওয়া অধিদপ্তর ..... মন্ত্রণালয়ের অধীন-
+[DU-B : 21-22]
+স্বরাষ্ট্র
+পরিবেশ, বন ও জলবায়ু পরিবর্তন
+প্রতিরক্ষা
+দুর্যোগ ব্যবস্থাপনা ও ত্রাণ
+উত্তর: প্রতিরক্ষা
+
+৪৭. জলবায়ুর উপাদান নয়-
+[DU-B: 19-20]
+মেঘ
+সমুদ্রস্রোত
+বায়ু
+আর্দ্রতা
+উত্তর: সমুদ্রস্রোত
+
+৪৮. পার্বত্য চট্টগ্রাম ও সিলেটের পাহাড় কোন যুগে সৃষ্ট?
+[DU-B : 18-19]
+টারশিয়ারি যুগে
+প্লাইস্টোসিন যুগে
+সাম্প্রতিক যুগে
+জুরাসিক যুগে
+উত্তর: টারশিয়ারি যুগে
+
+৪৯. ঘূর্ণিঝড় ও দুর্যোগের ক্ষেত্রে বাংলাদেশের একমাত্র পূর্বাভাস কেন্দ্র কোনটি?
+[DU-D: 14-15]
+স্পারসো
+নাসা
+হু
+আই.ইউ.সি.এন
+উত্তর: স্পারসো
+
+৫০. নিম্নের কোন ভূমিরূপটি বাংলাদেশে পাওয়া যায় না?
+[DU-B : 98-99]
+মালভূমি
+সমভূমি
+তৃণভূমি
+নিম্নভূমি
+উত্তর: মালভূমি
+
+৫১. "বাংলাদেশের দারিদ্র্য মানচিত্র ২০২২" অনুসারে কোন জেলায় দারিদ্র্যের হার সর্বনিম্ন?
+[SUST-B: 24-25]
+মাদারীপুর
+চট্টগ্রাম
+সিলেট
+নোয়াখালী
+উত্তর: নোয়াখালী
+
+৫২. Which country ranked first in South Asia for gender parity in the World Economic Forum's (WEF) Global Gender Gap index 2024?
+[BUP-FASS : 24-25]
+India
+Maldives
+Bangladesh
+Bhutan
+উত্তর: Bangladesh
+
+৫৩. আয়তনের দিক থেকে বাংলাদেশের সবচেয়ে ছোট বিভাগ কোনটি?
+[JU-B : 23-24]
+রংপুর
+ময়মনসিংহ
+সিলেট
+দিনাজপুর
+উত্তর: ময়মনসিংহ
+
+৫৪. বাংলাদেশের কোন অঞ্চলকে বরেন্দ্রভূমি বলা হয়?
+[CU-B1 : 23-24]
+চট্টগ্রাম বিভাগের দক্ষিণ-পূর্বাংশ
+সিলেট বিভাগের উত্তর-দক্ষিণাংশ
+রাজশাহী বিভাগের উত্তর-পশ্চিমাংশ
+বরিশাল বিভাগের দক্ষিণ-পশ্চিমাংশ
+উত্তর: রাজশাহী বিভাগের উত্তর-পশ্চিমাংশ
+
+৫৫. কে সর্বপ্রথম 'ব্লু ইকোনমি'-এর ধারণা দেন?
+[GST- B : 23-24]
+অ্যাডাম স্মিথ
+ডেভিড রিকার্ডো
+অমর্ত্য সেন
+গুন্টার পাউলি
+উত্তর: গুন্টার পাউলি
+
+৫৬. বাংলাদেশের সীমান্তে ভারতের রাজ্য কয়টি?
+[DU-HEC : 23-24]
+4
+5
+6
+7
+উত্তর: 5
+
+৫৭. বাংলাদেশের সীমান্তবর্তী কোন জেলার সাথে ভারতের কোনো ভূ-সংযোগ নেই?
+[DU-HEC : 23-24]
+রাঙ্গামাটি
+বান্দরবান
+পঞ্চগড়
+জয়পুরহাট
+উত্তর: বান্দরবান
+
+৫৮. বাংলাদেশের কোন জেলা দুই দেশের সীমানা দ্বারা বেষ্টিত?
+[DU-7= B : 23-24]
+রাঙ্গামাটি
+বান্দরবান
+খাগড়াছড়ি
+কক্সবাজার
+উত্তর: রাঙ্গামাটি
+
+৫৯. বাংলাদেশের উপর দিয়ে যে অক্ষাংশ রেখা অতিক্রম করেছে তার নাম কি?
+[RU- C : 21-22]
+কর্কটক্রান্তি
+মকরক্রান্তি
+নিরক্ষ রেখা
+মূল মধ্যরেখা
+উত্তর: কর্কটক্রান্তি
+
+৬০. বাংলাদেশের সমুদ্র উপকূলের মোট দৈর্ঘ্য কত?
+[JU- A : 20-21]
+711 km
+720 km
+730 km
+703 km
+উত্তর: 711 km
+
+৬১. নিরক্ষরেখার কোন অংশে বাংলাদেশ অবস্থিত?
+[JU- A : 20-21]
+উত্তর গোলার্ধে
+দক্ষিণ গোলার্ধে
+পূর্ব গোলার্ধে
+পশ্চিম গোলার্ধে
+উত্তর: উত্তর গোলার্ধে
+
+৬২. মিয়ানমারের সঙ্গে বাংলাদেশের সীমান্ত কত কি.মি.?
+[CU-A: 19-20]
+২৫০ কি.মি.
+২৫১ কি.মি.
+২৬১ কি.মি.
+২৭১ কি.মি.
+উত্তর: ২৭১ কি.মি.
+
+৬৩. বাংলাদেশের সীমান্তবর্তী ভারতের রাজ্য নয় কোনটি?
+[BREB, অফিস সহকারী '২৩]
+বিহার
+মেঘালয়
+মিজোরাম
+ত্রিপুরা
+উত্তর: বিহার
+
+৬৪. বাংলাদেশের ক্ষুদ্রতম বিভাগ কোনটি?
+[সাধারণ বিমা, উচ্চমান সহকারী,'২৩]
+বরিশাল
+সিলেট
+রংপুর
+ময়মনসিংহ
+উত্তর: ময়মনসিংহ
+
+৬৫. বিলোনিয়া সীমান্ত কোন জেলার অন্তর্গত?
+[১৭তম প্রভাষক নিবন্ধন, কলেজ পর্যায়,'২২]
+ফেনী
+নিলফামারী
+পঞ্চগড়
+জয়পুরহাট
+উত্তর: ফেনী
+
+৬৬. টেকনাফ ও তেঁতুলিয়া কোন দুটি জেলায় অবস্থিত?
+[BSc Nursing : 21-22]
+চট্টগ্রাম ও কুড়িগ্রাম
+কক্সবাজার ও দিনাজপুর
+বান্দরবান ও নীলফামারী
+কক্সবাজার ও পঞ্চগড়
+উত্তর: কক্সবাজার ও পঞ্চগড়
+
+৬৭. বাংলাদেশের উষ্ণতম মাস কোনটি?
+[BSc Nursing : 21-22]
+অক্টোবর
+জানুয়ারি
+মার্চ
+এপ্রিল
+উত্তর: এপ্রিল
+
+৬৮. বাংলাদেশের কোন শহরকে বাণিজ্যিক রাজধানী বলা হয়?
+[খাদ্য অধিদপ্তরের অফিস সহকারী-১২]
+সিলেট
+নারায়ণগঞ্জ
+বরিশাল
+চট্টগ্রাম
+উত্তর: চট্টগ্রাম
+
+৬৯. কোন জেলা ভারতের সীমান্তের সাথে নয়?
+[দুর্নীতি দমন কমিশনের উপ-সহকারী পরিচালক '১০]
+ঠাকুরগাঁও
+রংপুর
+নওয়াবগঞ্জ
+বাগেরহাট
+উত্তর: বাগেরহাট
+
+৭০. ১৯৭৪ সালে মুজিব-ইন্দিরা চুক্তি স্বাক্ষরিত হয়?
+[আনসার ও ভিডিপি অধিদপ্তরের সার্কেল অ্যাডজুটেন্ট '১০]
+ঢাকা
+দিল্লি
+কলকাতা
+সিমলা
+উত্তর: দিল্লি
+
+৭১. নিচে উল্লিখিত বাংলাদেশের কোন বিভাগটির সাথে ভারতের কোনো সীমান্ত নেই?
+[DU-B : 23-24]
+রাজশাহী বিভাগ
+খুলনা বিভাগ
+বরিশাল বিভাগ
+চট্টগ্রাম বিভাগ
+উত্তর: বরিশাল বিভাগ
+
+৭২. বাংলাদেশের উত্তরে কোনটির অবস্থান?
+[DU- D: 13-14]
+মিজোরাম
+মেঘালয়
+ত্রিপুরা
+মিয়ানমার
+উত্তর: মেঘালয়
+
+৭৩. জনসংখ্যার দিক দিয়ে বাংলা ভাষা পৃথিবীর কততম ভাষা
+[CU-B1 : 24-25]
+৫ম
+৬ষ্ঠ
+৭ম
+৮ম
+উত্তর: ৭ম
+
+৭৪. বর্তমানে বিশ্বের কতটি দেশে বাংলাদেশের মিশন রয়েছে?
+[CU-B : 24-25]
+৫৮
+৬০
+৬২
+৭৭
+উত্তর: ৬০
+
+৭৫. বাংলাদেশের সাথে ভারতের সীমানা কত?
+[36 BCSth; DU B : 05-06; D : 98-99]
+৫১৩৮ কিলোমিটার
+৪৩৭১ কিলোমিটার
+৪১৫৬ কিলোমিটার
+৩৯৭৮ কিলোমিটার
+উত্তর: ৪১৫৬ কিলোমিটার
+
+৭৬. ভারতের কতটি 'ছিটমহল' বাংলাদেশের ভৌগোলিক সীমায় অন্তর্ভুক্ত হয়েছে?
+[36th BCS]
+১৬২টি
+১১১টি
+৫১টি
+১০১টি
+উত্তর: ১১১টি
+
+৭৭. ভারতীয় কোন রাজ্যের সাথে বাংলাদেশের কোনো সীমান্ত নেই?
+[35th BCS]
+আসাম
+ত্রিপুরা
+মিজোরাম
+নাগাল্যান্ড
+উত্তর: নাগাল্যান্ড
+
+৭৮. বাংলাদেশের কোন জেলাটি বাংলাদেশ-ভারত সীমান্তের মধ্যে নয়?
+[32th BCS]
+পঞ্চগড়
+সাতক্ষীরা
+হবিগঞ্জ
+কক্সবাজার
+উত্তর: কক্সবাজার
+
+৭৯. তামাবিল সীমান্তের সাথে ভারতের কোন শহরটি অবস্থিত?
+[32th BCS; BSMSTU E' 16-17]
+করিমগঞ্জ
+খোয়াই
+পেট্রাপল
+ডাউকি
+উত্তর: ডাউকি
+
+৮০. বাংলাদেশের সীমান্তবর্তী কোন জেলার সাথে ভারতের কোনো সংযোগ নেই?
+[26th BCS]
+বান্দরবান
+চাঁপাইনবাবগঞ্জ
+পঞ্চগড়
+দিনাজপুর
+উত্তর: বান্দরবান
+
+৮১. মংডু কোন দুটি দেশের সীমান্ত এলাকা?
+[35th BCS: JU B' 17-18: KU B' ১৮-১৯]
+বাংলাদেশ-মিয়ানমার
+মিয়ানমার-চীন
+বাংলাদেশ-ভারত
+ভারত-মিয়ানমার
+উত্তর: বাংলাদেশ-মিয়ানমার
+
+৮২. পার্বত্য চট্টগ্রামে কয়টি জেলা আছে?
+[29th BCS]
+৩টি
+৫টি
+৭টি
+৯টি
+উত্তর: ৩টি
+
+৮৩. রাজশাহীর উত্তরাংশ, বগুড়ার পশ্চিমাংশ, রংপুর ও দিনাজপুরের কিছু অংশ নিয়ে গঠিত-
+[19th BCS]
+সমভূমি
+বরেন্দ্রভূমি
+উত্তরবঙ্গ
+মহাস্থানগড়
+উত্তর: বরেন্দ্রভূমি
+
+৮৪. The highest literate district in Bangladesh is-
+[সমন্বিত ১০ ব্যাংক, অফিসার, '২৪]
+Pirojpur
+Bagerhat
+Cumilla
+Barishal
+উত্তর: Pirojpur
+
+৮৫. দহগ্রাম ছিটমহল কোথায় অবস্থিত?
+[BEC, স্টোর কিপার '২৩]
+কুড়িগ্রাম
+গাইবান্ধা
+লালমনিরহাট
+রংপুর
+উত্তর: লালমনিরহাট
+
+৮৬. বাংলাদেশের সবচেয়ে উত্তরের জেলা কোনটি?
+[DSHE, অফিস সহকারী '২৩]
+দিনাজপুর
+ঠাকুরগাঁও
+লালমনিরহাট
+পঞ্চগড়
+উত্তর: পঞ্চগড়
+
+৮৭. রামু উপজেলা কোন জেলায় অবস্থিত?
+[BREB, অফিস সহকারী '২৩]
+কক্সবাজার
+খাগড়াছড়ি
+রাঙ্গামাটি
+বান্দরবান
+উত্তর: কক্সবাজার
