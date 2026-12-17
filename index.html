@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
+<html lang="bn"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rakib's GK Zone</title>
@@ -201,8 +200,8 @@
     </div>
 
     <!-- Home View -->
-    <section id="homeView">
-      <div id="classGrid" class="class-grid"></div>
+    <section id="homeView" class="">
+      <div id="classGrid" class="class-grid"><div class="class-card"><p class="meta">এখনও কোনো ক্লাস যুক্ত করা হয়নি।</p></div></div>
     </section>
 
     <!-- Add Class View (Admin Only) -->
@@ -269,35 +268,7 @@
     <button class="btn" style="padding: 4px 8px; font-size: 0.75rem; background: transparent; color: var(--muted);" onclick="unlockAdmin()">⚙️ অ্যাডমিন প্যানেল</button>
   </footer>
 
-  <script id="gk-classes-data" type="application/json">
-[
-  {
-    "id": "class-demo-2",
-    "title": "ক্লাস ২",
-    "subtitle": "বাংলাদেশের ভূগোল ও ইতিহাস",
-    "questions": [
-      {
-        "q": "১. বাংলাদেশের একমাত্র প্রবাল দ্বীপের নাম কী?",
-        "ref": "[24 BCS / DU-D : 02-03]",
-        "options": ["সেন্টমার্টিন", "মহেশখালী", "হাতিয়া", "সন্দ্বীপ"],
-        "answer": "সেন্টমার্টিন"
-      },
-      {
-        "q": "২. বাংলাদেশের সর্ব দক্ষিণের দ্বীপ কোনটি?",
-        "ref": "[BSc Nursing : 23-24]",
-        "options": ["সন্দ্বীপ", "মনপুরা দ্বীপ", "সেন্টমার্টিন দ্বীপ", "ছেঁড়া দ্বীপ"],
-        "answer": "ছেঁড়া দ্বীপ"
-      },
-      {
-        "q": "৩. বাংলার সর্বপ্রাচীন জনপদের নাম কী?",
-        "ref": "[BCS: 44, 43, 41]",
-        "options": ["পুণ্ড্র", "তাম্র", "গৌড়", "হরিকেল"],
-        "answer": "পুণ্ড্র"
-      }
-    ]
-  }
-]
-  </script>
+  <script id="gk-classes-data" type="application/json">[]</script>
 
   <script>
     const ADMIN_PIN = "2171";
@@ -679,5 +650,6 @@
     loadClassesFromStore();
     renderHome();
   </script>
-</body>
-</html>
+
+
+</body></html>
