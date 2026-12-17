@@ -6,59 +6,58 @@
   <title>কুইজ পোর্টাল</title>
   <style>
     :root {
-      --bg: #f8fafc;
+      --bg: #f4f7f5;
       --card: #ffffff;
-      --primary: #2563eb;
-      --primary-dark: #1d4ed8;
-      --accent: #eff6ff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --primary: #0f6b48;
+      --primary-dark: #094a31;
+      --accent: #e6f4ee;
+      --text: #16221c;
+      --muted: #55665e;
+      --border: #d7e2dc;
       --correct-bg: #dcfce7;
       --correct-border: #16a34a;
-      --correct-text: #166534;
+      --correct-text: #14532d;
       --wrong-bg: #fee2e2;
       --wrong-border: #dc2626;
-      --wrong-text: #991b1b;
+      --wrong-text: #7f1d1d;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: "SolaimanLipi", "Hind Siliguri", system-ui, -apple-system, sans-serif;
     }
 
     body {
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding: 16px;
+      line-height: 1.6;
+      padding: 20px 14px 60px;
     }
 
     .container {
-      max-width: 800px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
     header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 20px;
+      border-radius: 12px;
       margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      box-shadow: 0 6px 18px rgba(15, 107, 72, 0.14);
     }
 
     header h1 {
-      font-size: 1.35rem;
-      color: var(--text);
+      font-size: 1.4rem;
       margin-bottom: 4px;
     }
 
     header p {
-      font-size: 0.88rem;
-      color: var(--muted);
+      font-size: 0.92rem;
+      opacity: 0.92;
     }
 
     .top-bar {
@@ -73,11 +72,15 @@
     button {
       cursor: pointer;
       border: none;
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      transition: background 0.15s, opacity 0.15s;
+      border-radius: 8px;
+      padding: 9px 15px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
     }
 
     .btn-primary {
@@ -90,62 +93,71 @@
     }
 
     .btn-secondary {
-      background: #e2e8f0;
+      background: #fff;
       color: var(--text);
+      border: 1px solid var(--border);
     }
 
     .btn-secondary:hover {
-      background: #cbd5e1;
+      background: var(--accent);
     }
 
     .btn-danger {
-      background: #fee2e2;
-      color: var(--wrong-text);
-      padding: 6px 10px;
-      font-size: 0.8rem;
+      background: #dc2626;
+      color: #fff;
+      padding: 6px 11px;
+      font-size: 0.82rem;
+    }
+
+    .score-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.9rem;
     }
 
     .grid-classes {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       gap: 12px;
     }
 
     .class-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
     .class-card h2 {
       font-size: 1.1rem;
-      color: var(--text);
+      color: var(--primary-dark);
     }
 
     .class-meta {
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
     .question-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
     }
 
     .question-title {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 12px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 10px;
     }
 
     .options-list {
@@ -157,12 +169,13 @@
     .option-btn {
       width: 100%;
       text-align: left;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px 12px;
-      font-size: 0.95rem;
+      background: #f9fbfa;
       color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 0.95rem;
+      font-weight: 500;
     }
 
     .option-btn:hover:not(:disabled) {
@@ -178,22 +191,22 @@
       background: var(--correct-bg);
       border-color: var(--correct-border);
       color: var(--correct-text);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .option-btn.wrong {
       background: var(--wrong-bg);
       border-color: var(--wrong-border);
       color: var(--wrong-text);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .feedback {
-      margin-top: 10px;
+      margin-top: 9px;
       padding: 8px 12px;
-      border-radius: 6px;
-      font-size: 0.88rem;
-      font-weight: 500;
+      border-radius: 7px;
+      font-size: 0.9rem;
+      font-weight: 600;
       display: none;
     }
 
@@ -214,9 +227,9 @@
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       padding: 18px;
-      margin-top: 16px;
+      margin-top: 14px;
     }
 
     .form-group {
@@ -225,37 +238,42 @@
 
     .form-group label {
       display: block;
-      font-weight: 500;
-      font-size: 0.88rem;
-      margin-bottom: 4px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      font-size: 0.92rem;
     }
 
     .form-group input,
     .form-group select {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 11px;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.9rem;
+      border-radius: 7px;
+      font-size: 0.92rem;
     }
 
     .options-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 8px;
     }
 
     .q-preview-item {
-      background: #f8fafc;
+      background: #f6f9f7;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 8px 10px;
-      margin-bottom: 6px;
+      border-radius: 7px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-admin {
+      margin-top: 30px;
+      text-align: center;
     }
 
     .hidden {
@@ -267,40 +285,45 @@
   <div class="container">
     <header>
       <h1>কুইজ পোর্টাল</h1>
-      <p>অপশনে ক্লিক করলেই তাৎক্ষণিক সঠিক বা ভুল উত্তর দেখতে পাবে</p>
+      <p>অপশনে ক্লিক করলেই সাথে সাথে সঠিক বা ভুল উত্তর দেখতে পাবে</p>
     </header>
 
     <div class="top-bar">
-      <button class="btn-secondary" onclick="showHome()">🏠 হোম</button>
-      <button class="btn-primary" onclick="copyLiveHtmlCode()">📋 সবার জন্য লাইভ কোড কপি করো</button>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-secondary" onclick="showHome()">🏠 সব ক্লাস</button>
+        <button class="btn-primary" onclick="copyLiveHtmlCode()">📋 সবার জন্য লাইভ কোড কপি করো</button>
+      </div>
+      <div class="score-box" id="liveScoreDisplay">সঠিক: 0 | ভুল: 0</div>
     </div>
 
+    <!-- সব ক্লাস -->
     <section id="homeView">
       <div class="grid-classes" id="classList"></div>
     </section>
 
+    <!-- কুইজ -->
     <section id="quizView" class="hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h2 id="activeClassTitle"></h2>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+        <h2 id="activeClassTitle" style="color:var(--primary-dark);"></h2>
         <button class="btn-secondary" onclick="resetCurrentQuiz()">🔄 আবার চেষ্টা করো</button>
       </div>
       <div id="questionsContainer"></div>
     </section>
 
+    <!-- অ্যাডমিন প্যানেল -->
     <section id="adminView" class="panel hidden">
-      <h2>⚙️ অ্যাডমিন প্যানেল</h2>
+      <h2 style="margin-bottom:12px; color:var(--primary-dark);">⚙️ অ্যাডমিন প্যানেল</h2>
 
-      <div class="form-group" style="margin-top: 14px;">
-        <label>ক্লাসের নাম</label>
-        <input type="text" id="classNameInput" placeholder="যেমন: ক্লাস ১ — বিজ্ঞান" />
+      <div class="form-group">
+        <label for="classNameInput">ক্লাসের নাম</label>
+        <input type="text" id="classNameInput" placeholder="যেমন: ক্লাস ১ — জীববিজ্ঞান" />
       </div>
 
-      <hr style="margin: 14px 0; border: none; border-top: 1px solid var(--border);" />
+      <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
 
-      <h3 style="font-size: 1rem; margin-bottom: 8px;">নতুন প্রশ্ন যুক্ত করো</h3>
       <div class="form-group">
-        <label>প্রশ্ন</label>
-        <input type="text" id="questionTextInput" />
+        <label for="questionTextInput">প্রশ্ন</label>
+        <input type="text" id="questionTextInput" placeholder="প্রশ্নটি লিখো..." />
       </div>
 
       <div class="form-group">
@@ -314,7 +337,7 @@
       </div>
 
       <div class="form-group">
-        <label>সঠিক উত্তর কোনটি?</label>
+        <label for="correctOptionSelect">সঠিক উত্তর কোনটি?</label>
         <select id="correctOptionSelect">
           <option value="0">অপশন ১</option>
           <option value="1">অপশন ২</option>
@@ -323,19 +346,20 @@
         </select>
       </div>
 
-      <div style="display:flex; gap:8px; margin-bottom:12px;">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
         <button class="btn-secondary" onclick="addDraftQuestion()">➕ প্রশ্ন ড্রাফটে যোগ করো</button>
-        <button class="btn-primary" onclick="saveClassWithQuestions()">💾 ক্লাসে যুক্ত করো</button>
+        <button class="btn-primary" onclick="saveClassWithQuestions()">💾 তালিকায় যোগ করো</button>
       </div>
 
       <div id="draftQuestionsList"></div>
     </section>
 
-    <div style="margin-top:28px; text-align:center;">
+    <div class="footer-admin">
       <button class="btn-secondary" onclick="openAdminWithPin()">⚙️ অ্যাডমিন প্যানেল</button>
     </div>
   </div>
 
+  <!-- সংরক্ষিত কুইজ ডেটা -->
   <script id="QUIZ_DATA_STORE" type="application/json">
 [
   {
@@ -357,15 +381,28 @@
     let quizData = [];
     let draftQuestions = [];
     let currentClassIndex = null;
+    let answeredMap = {};
 
     function loadInitialData() {
       try {
         const raw = document.getElementById("QUIZ_DATA_STORE").textContent.trim();
         quizData = JSON.parse(raw);
+        if (!Array.isArray(quizData)) quizData = [];
       } catch (e) {
         quizData = [];
       }
-      showHome();
+      renderHome();
+      updateScoreHeader();
+    }
+
+    function updateScoreHeader() {
+      let correct = 0;
+      let wrong = 0;
+      Object.values(answeredMap).forEach((item) => {
+        if (item.isCorrect) correct++;
+        else wrong++;
+      });
+      document.getElementById("liveScoreDisplay").textContent = `সঠিক: ${correct} | ভুল: ${wrong}`;
     }
 
     function hideAllViews() {
@@ -398,8 +435,8 @@
             <p class="class-meta">মোট প্রশ্ন: ${cls.questions.length}টি</p>
           </div>
           <div style="display:flex; gap:8px;">
-            <button class="btn-primary" style="flex:1;" onclick="startQuiz(${idx})">শুরু করো</button>
-            <button class="btn-danger" onclick="deleteClass(${idx})">মুছে ফেলো</button>
+            <button class="btn-primary" style="flex:1;" onclick="startQuiz(${idx})">কুইজ শুরু করো</button>
+            <button class="btn-danger" onclick="deleteClass(${idx})">মুছুন</button>
           </div>
         `;
         listEl.appendChild(card);
@@ -408,6 +445,9 @@
 
     function startQuiz(classIdx) {
       currentClassIndex = classIdx;
+      answeredMap = {};
+      updateScoreHeader();
+
       hideAllViews();
       document.getElementById("quizView").classList.remove("hidden");
 
@@ -446,7 +486,7 @@
           btn.type = "button";
           btn.className = "option-btn";
           btn.textContent = optText;
-          btn.onclick = () => handleAnswer(oIdx, qItem.correctIndex, optsWrap, feedbackEl, qItem.options);
+          btn.onclick = () => handleInstantAnswer(qIdx, oIdx, qItem.correctIndex, optsWrap, feedbackEl, qItem.options);
           optsWrap.appendChild(btn);
         });
 
@@ -456,11 +496,17 @@
       });
     }
 
-    function handleAnswer(chosenIdx, correctIdx, optsWrap, feedbackEl, optionsArr) {
+    // ক্লিক করার সাথে সাথে তাৎক্ষণিক সঠিক/ভুল উত্তর দেখানো
+    function handleInstantAnswer(qIdx, chosenIdx, correctIdx, optsWrap, feedbackEl, optionsArr) {
+      if (answeredMap[qIdx]) return;
+
       const buttons = optsWrap.querySelectorAll(".option-btn");
       buttons.forEach((b) => (b.disabled = true));
 
-      if (chosenIdx === correctIdx) {
+      const isCorrect = chosenIdx === correctIdx;
+      answeredMap[qIdx] = { chosen: chosenIdx, isCorrect };
+
+      if (isCorrect) {
         buttons[chosenIdx].classList.add("correct");
         feedbackEl.className = "feedback show-correct";
         feedbackEl.textContent = "✅ সঠিক উত্তর!";
@@ -470,8 +516,10 @@
           buttons[correctIdx].classList.add("correct");
         }
         feedbackEl.className = "feedback show-wrong";
-        feedbackEl.textContent = `❌ ভুল উত্তর। সঠিক উত্তর: "${optionsArr[correctIdx]}"`;
+        feedbackEl.textContent = `❌ ভুল উত্তর! সঠিক উত্তর: "${optionsArr[correctIdx]}"`;
       }
+
+      updateScoreHeader();
     }
 
     function openAdminWithPin() {
@@ -523,8 +571,8 @@
         const div = document.createElement("div");
         div.className = "q-preview-item";
         div.innerHTML = `
-          <span>${i + 1}. ${escapeHtml(dq.q)} (সঠিক: ${escapeHtml(dq.options[dq.correctIndex])})</span>
-          <button class="btn-danger" onclick="removeDraftQuestion(${i})">মুছে ফেলো</button>
+          <span><strong>${i + 1}.</strong> ${escapeHtml(dq.q)} (সঠিক: ${escapeHtml(dq.options[dq.correctIndex])})</span>
+          <button class="btn-danger" onclick="removeDraftQuestion(${i})">বাদ দাও</button>
         `;
         wrap.appendChild(div);
       });
@@ -561,12 +609,12 @@
       draftQuestions = [];
       document.getElementById("classNameInput").value = "";
       renderDraftQuestions();
-      alert("ক্লাসটি সংরক্ষণ করা হয়েছে!");
+      alert("ক্লাস তালিকায় যোগ হয়েছে!");
       showHome();
     }
 
     function deleteClass(idx) {
-      if (!confirm(`"${quizData[idx].title}" ক্লাসটি মুছতে চান?`)) return;
+      if (!confirm(`"${quizData[idx].title}" ক্লাসটি মুছে ফেলতে চাও?`)) return;
       quizData.splice(idx, 1);
       document.getElementById("QUIZ_DATA_STORE").textContent = JSON.stringify(quizData, null, 2);
       renderHome();
@@ -576,10 +624,18 @@
       document.getElementById("QUIZ_DATA_STORE").textContent = JSON.stringify(quizData, null, 2);
       const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 
-      if (navigator.clipboard) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(fullHtml).then(() => {
-          alert("সম্পূর্ণ লাইভ HTML কোড কপি হয়েছে! গিটহাবে পেস্ট করো।");
+          alert("সম্পূর্ণ লাইভ HTML কোড কপি হয়েছে! GitHub-এ পেস্ট করো।");
         });
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = fullHtml;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        alert("সম্পূর্ণ লাইভ HTML কোড কপি হয়েছে!");
       }
     }
 
