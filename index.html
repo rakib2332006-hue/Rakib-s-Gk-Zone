@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rakib's GK Zone</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-alt: #eef5f0;
+      --text: #14221b;
+      --muted: #52665c;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #16a34a;
+      --border: #d5e2da;
+      --wrong: #dc2626;
+      --wrong-bg: #fef2f2;
+      --right-bg: #f0fdf4;
+      --shadow: 0 8px 24px rgba(15, 118, 110, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Hind Siliguri", "SolaimanLipi", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 60px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 26px 18px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    header h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; }
+    header p { margin-top: 6px; font-size: 0.96rem; opacity: 0.92; }
+
+    .container { max-width: 920px; margin: 22px auto 0; padding: 0 16px; }
+
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      justify-content: space-between; align-items: center;
+      background: var(--surface); padding: 14px 16px;
+      border-radius: var(--radius); border: 1px solid var(--border);
+      box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .btn {
+      border: none; background: var(--surface-alt); color: var(--text);
+      padding: 9px 15px; border-radius: 10px; font-size: 0.92rem;
+      font-weight: 600; cursor: pointer; transition: 0.2s ease; font-family: inherit;
+    }
+    .btn:hover { background: #dff0e5; }
+    .btn.primary { background: var(--primary); color: #fff; }
+    .btn.primary:hover { background: var(--primary-dark); }
+    .btn.active { background: var(--accent); color: #fff; }
+    .btn.danger { background: #fee2e2; color: #b91c1c; }
+    .btn.danger:hover { background: #fecaca; }
+
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .class-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .class-card h2 { font-size: 1.3rem; color: var(--primary-dark); }
+    .class-card .meta { font-size: 0.9rem; color: var(--muted); }
+    .card-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .mode-switch { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+
+    .search-box, .input-field, .textarea-field {
+      width: 100%; padding: 11px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 0.98rem; font-family: inherit; margin-bottom: 12px;
+    }
+    .textarea-field { min-height: 210px; resize: vertical; line-height: 1.5; }
+
+    .panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .panel h3 { color: var(--primary-dark); margin-bottom: 10px; font-size: 1.2rem; }
+    .help-box {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px; font-size: 0.9rem;
+      margin-bottom: 14px; color: #1f3329;
+    }
+    .help-box pre {
+      background: #fff; padding: 8px 10px; border-radius: 8px;
+      margin-top: 6px; overflow-x: auto; font-size: 0.85rem; border: 1px solid var(--border);
+    }
+
+    .q-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .q-title { font-size: 1.06rem; font-weight: 700; margin-bottom: 4px; }
+    .q-ref {
+      font-size: 0.84rem; color: var(--muted); background: var(--surface-alt);
+      display: inline-block; padding: 2px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+
+    .options-list {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px; margin-bottom: 10px;
+    }
+    .opt-item {
+      padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: #fafcfb; font-size: 0.95rem;
+    }
+    .ans-badge {
+      margin-top: 8px; padding: 8px 12px; border-radius: 9px;
+      background: var(--right-bg); color: #166534; font-weight: 700;
+      font-size: 0.94rem; border: 1px solid #bbf7d0;
+    }
+
+    .quiz-option {
+      display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+      border-radius: 9px; border: 1px solid var(--border); background: #fff;
+      cursor: pointer; font-size: 0.95rem;
+    }
+    .quiz-option:hover { background: var(--surface-alt); }
+    .quiz-option.correct { background: var(--right-bg); border-color: #22c55e; color: #14532d; font-weight: 600; }
+    .quiz-option.wrong { background: var(--wrong-bg); border-color: #ef4444; color: #7f1d1d; }
+
+    .quiz-footer {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+      justify-content: space-between; background: var(--surface);
+      padding: 16px 20px; border-radius: var(--radius);
+      border: 1px solid var(--border); box-shadow: var(--shadow); margin-top: 18px;
+    }
+    .score-box { font-size: 1.08rem; font-weight: 700; color: var(--primary-dark); }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Rakib's GK Zone</h1>
+    <p>কোনো কোডিং ছাড়াই সরাসরি নতুন ক্লাস যোগ করো, পড়ো এবং কুইজ দাও</p>
+  </header>
+
+  <div class="container">
+    <div class="topbar">
+      <div class="topbar-actions">
+        <button class="btn primary" onclick="showHome()">🏠 সব ক্লাস</button>
+        <button class="btn active" onclick="openAddClass()">➕ নতুন ক্লাস যোগ করো</button>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn" onclick="exportBackup()">💾 ব্যাকআপ ডাউনলোড</button>
+        <label class="btn" style="margin:0;">
+          📂 ব্যাকআপ আপলোড
+          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Home View -->
+    <section id="homeView">
+      <div id="classGrid" class="class-grid"></div>
+    </section>
+
+    <!-- Add Class View -->
+    <section id="addClassView" class="hidden">
+      <div class="panel">
+        <h3>➕ নতুন ক্লাস তৈরি করো (কোডিং ছাড়াই)</h3>
+        <label style="font-weight:600; display:block; margin-bottom:4px;">ক্লাসের নাম:</label>
+        <input id="newClassTitle" class="input-field" placeholder="যেমন: ক্লাস ৩" />
+
+        <label style="font-weight:600; display:block; margin-bottom:4px;">টপিক বা ছোট বিবরণ:</label>
+        <input id="newClassSubtitle" class="input-field" placeholder="যেমন: বাংলাদেশের নদী ও নদ-নদী (৫০টি MCQ)" />
+
+        <div class="help-box">
+          <strong>প্রশ্ন পেস্ট করার একদম সহজ ফরম্যাট:</strong> প্রতিটা প্রশ্নের জন্য ১ লাইনে প্রশ্ন, পরের লাইনে রেফারেন্স (না থাকলে বাদ দিতে পারো), তারপরে ৪টি অপশন, আর শেষে <code>উত্তর: ...</code> লিখে একটি ফাঁকা লাইন দাও।
+          <pre>১. বাংলাদেশের দীর্ঘতম নদী কোনটি?
+[৪০তম বিসিএস]
+মেঘনা
+পদ্মা
+যমুনা
+ব্রহ্মপুত্র
+উত্তর: মেঘনা
+
+২. পদ্মা সেতুর দৈর্ঘ্য কত কিলোমিটার?
+[সাম্প্রতিক GK]
+৫.১৫ কিমি
+৬.১৫ কিমি
+৭.১৫ কিমি
+৬.৫০ কিমি
+উত্তর: ৬.১৫ কিমি</pre>
+        </div>
+
+        <label style="font-weight:600; display:block; margin-bottom:4px;">এখানে সব প্রশ্ন পেস্ট করো:</label>
+        <textarea id="newClassText" class="textarea-field" placeholder="ওপরের নিয়মে প্রশ্নগুলো এখানে পেস্ট করো..."></textarea>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn primary" onclick="saveNewClass()">✅ ক্লাসটি সেভ করো</button>
+          <button class="btn" onclick="showHome()">বাতিল করো</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Class View -->
+    <section id="classView" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2 id="activeClassLabel" style="color:var(--primary-dark);"></h2>
+      </div>
+      <div class="mode-switch">
+        <button id="studyTabBtn" class="btn active" onclick="switchMode('study')">📖 পড়ার অংশ (উত্তরসহ)</button>
+        <button id="quizTabBtn" class="btn" onclick="switchMode('quiz')">📝 কুইজ পরীক্ষা</button>
+        <button id="shuffleQuizBtn" class="btn hidden" onclick="renderQuiz()">🔀 নতুন করে শাফেল করো</button>
+      </div>
+
+      <div id="studySection">
+        <input type="text" id="searchInput" class="search-box" placeholder="প্রশ্ন বা টপিক লিখে খুঁজো..." oninput="renderStudy()" />
+        <div id="studyList"></div>
+      </div>
+
+      <div id="quizSection" class="hidden">
+        <div id="quizList"></div>
+        <div class="quiz-footer">
+          <button class="btn primary" onclick="submitQuiz()">✅ ফলাফল দেখো</button>
+          <div id="scoreBox" class="score-box"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "rakib_gk_zone_classes_v1";
+
+    const DEFAULT_CLASSES = [
+      {
+        id: "class-1",
+        title: "ক্লাস ১",
+        subtitle: "সাধারণ জ্ঞান অনুশীলন প্যাক",
+        questions: [
+          {
+            q: "১. বাংলাদেশের সংবিধানের মূলনীতি কয়টি?",
+            ref: "[নমুনা প্রশ্ন - ক্লাস ১]",
+            options: ["৩টি", "৪টি", "৫টি", "৬টি"],
+            answer: "৪টি"
+          },
+          {
+            q: "২. বাংলাদেশের জাতীয় সংসদের মোট আসন সংখ্যা কত?",
+            ref: "[নমুনা প্রশ্ন - ক্লাস ১]",
+            options: ["৩০০টি", "৩৩০টি", "৩৫০টি", "৩৬০টি"],
+            answer: "৩৫০টি"
+          }
+        ]
+      },
+      {
+        id: "class-2",
+        title: "ক্লাস ২",
+        subtitle: "বাংলাদেশের জনপদ ও ভৌগোলিক পরিচিতি (নমুনা)",
+        questions: [
+          {
+            q: "১. বাংলাদেশের একমাত্র প্রবাল দ্বীপের নাম কী?",
+            ref: "[24 BCS / DU-D : 02-03]",
+            options: ["সেন্টমার্টিন", "মহেশখালী", "হাতিয়া", "সন্দ্বীপ"],
+            answer: "সেন্টমার্টিন"
+          },
+          {
+            q: "২. বাংলাদেশের সর্ব দক্ষিণের দ্বীপ কোনটি?",
+            ref: "[BSc Nursing : 23-24]",
+            options: ["সন্দ্বীপ", "মনপুরা দ্বীপ", "সেন্টমার্টিন দ্বীপ", "ছেঁড়া দ্বীপ"],
+            answer: "ছেঁড়া দ্বীপ"
+          },
+          {
+            q: "৩. বাংলার সর্বপ্রাচীন জনপদের নাম কী?",
+            ref: "[BCS: 44, 43, 41]",
+            options: ["পুণ্ড্র", "তাম্র", "গৌড়", "হরিকেল"],
+            answer: "পুণ্ড্র"
+          }
+        ]
+      }
+    ];
+
+    let classesData = loadClasses();
+    let currentClass = null;
+    let currentQuizOrder = [];
+
+    function loadClasses() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_CLASSES));
+    }
+
+    function saveClassesToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(classesData));
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function hideAllViews() {
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("addClassView").classList.add("hidden");
+      document.getElementById("classView").classList.add("hidden");
+    }
+
+    function showHome() {
+      currentClass = null;
+      hideAllViews();
+      document.getElementById("homeView").classList.remove("hidden");
+      renderHome();
+    }
+
+    function openAddClass() {
+      hideAllViews();
+      document.getElementById("addClassView").classList.remove("hidden");
+      document.getElementById("newClassTitle").value = `ক্লাস ${classesData.length + 1}`;
+      document.getElementById("newClassSubtitle").value = "";
+      document.getElementById("newClassText").value = "";
+    }
+
+    function parseQuestions(rawText) {
+      const blocks = rawText.trim().split(/\n\s*\n/);
+      const parsed = [];
+
+      blocks.forEach((block) => {
+        const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+        if (lines.length < 3) return;
+
+        let q = lines[0];
+        let ref = "[GK ক্লাস]";
+        let idx = 1;
+
+        if (lines[1].startsWith("[") && lines[1].endsWith("]")) {
+          ref = lines[1];
+          idx = 2;
+        }
+
+        let answer = "";
+        const options = [];
+        for (let i = idx; i < lines.length; i++) {
+          if (lines[i].startsWith("উত্তর:") || lines[i].toLowerCase().startsWith("ans:")) {
+            answer = lines[i].replace(/^(উত্তর:|ans:)/i, "").trim();
+          } else {
+            options.push(lines[i].replace(/^(\([A-Da-dক-ঘ]\)|[A-Da-dক-ঘ][\.\)])\s*/, "").trim());
+          }
+        }
+
+        if (options.length >= 2 && answer) {
+          parsed.push({ q, ref, options, answer });
+        }
+      });
+
+      return parsed;
+    }
+
+    function saveNewClass() {
+      const title = document.getElementById("newClassTitle").value.trim();
+      const subtitle = document.getElementById("newClassSubtitle").value.trim() || "সাধারণ জ্ঞান অনুশীলন";
+      const rawText = document.getElementById("newClassText").value.trim();
+
+      if (!title) { alert("ক্লাসের নাম লেখো!"); return; }
+      if (!rawText) { alert("প্রশ্নগুলো পেস্ট করো!"); return; }
+
+      const questions = parseQuestions(rawText);
+      if (questions.length === 0) {
+        alert("প্রশ্নের ফরম্যাট ঠিকমতো মেলেনি! ওপরের উদাহরণ দেখে আবার পেস্ট করো।");
+        return;
+      }
+
+      classesData.push({
+        id: "class-" + Date.now(),
+        title,
+        subtitle,
+        questions
+      });
+      saveClassesToStorage();
+      alert(`${title} সফলভাবে যোগ হয়েছে! মোট প্রশ্ন: ${questions.length}টি`);
+      showHome();
+    }
+
+    function deleteClass(id) {
+      if (!confirm("তুমি কি নিশ্চিত এই ক্লাসটি মুছে ফেলতে চাও?")) return;
+      classesData = classesData.filter((c) => c.id !== id);
+      saveClassesToStorage();
+      renderHome();
+    }
+
+    function renderHome() {
+      const grid = document.getElementById("classGrid");
+      grid.innerHTML = "";
+
+      classesData.forEach((cls) => {
+        const card = document.createElement("div");
+        card.className = "class-card";
+        card.innerHTML = `
+          <div>
+            <h2>${cls.title}</h2>
+            <p class="meta">${cls.subtitle}</p>
+            <p class="meta" style="margin-top:6px;">মোট প্রশ্ন: <strong>${cls.questions.length}টি</strong></p>
+          </div>
+          <div class="card-btns">
+            <button class="btn primary" onclick="openClass('${cls.id}')">শুরু করো →</button>
+            <button class="btn danger" onclick="deleteClass('${cls.id}')">মুছো</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openClass(classId) {
+      currentClass = classesData.find((c) => c.id === classId);
+      if (!currentClass) return;
+
+      hideAllViews();
+      document.getElementById("activeClassLabel").textContent = currentClass.title;
+      document.getElementById("classView").classList.remove("hidden");
+      document.getElementById("searchInput").value = "";
+      switchMode("study");
+    }
+
+    function switchMode(mode) {
+      const studyTabBtn = document.getElementById("studyTabBtn");
+      const quizTabBtn = document.getElementById("quizTabBtn");
+      const shuffleBtn = document.getElementById("shuffleQuizBtn");
+      const studySec = document.getElementById("studySection");
+      const quizSec = document.getElementById("quizSection");
+
+      if (mode === "study") {
+        studyTabBtn.classList.add("active"); quizTabBtn.classList.remove("active");
+        shuffleBtn.classList.add("hidden");
+        studySec.classList.remove("hidden"); quizSec.classList.add("hidden");
+        renderStudy();
+      } else {
+        quizTabBtn.classList.add("active"); studyTabBtn.classList.remove("active");
+        shuffleBtn.classList.remove("hidden");
+        quizSec.classList.remove("hidden"); studySec.classList.add("hidden");
+        renderQuiz();
+      }
+    }
+
+    function renderStudy() {
+      const list = document.getElementById("studyList");
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      list.innerHTML = "";
+
+      const filtered = currentClass.questions.filter(
+        (item) =>
+          item.q.toLowerCase().includes(query) ||
+          item.ref.toLowerCase().includes(query) ||
+          item.answer.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="q-card"><p>কোনো প্রশ্ন পাওয়া যায়নি।</p></div>`;
+        return;
+      }
+
+      const labels = ["(A)", "(B)", "(C)", "(D)"];
+      filtered.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        const optsHtml = item.options
+          .map((opt, idx) => `<div class="opt-item">${labels[idx] || ""} ${opt}</div>`)
+          .join("");
+        card.innerHTML = `
+          <div class="q-title">${item.q}</div>
+          <div class="q-ref">${item.ref}</div>
+          <div class="options-list">${optsHtml}</div>
+          <div class="ans-badge">সঠিক উত্তর: ${item.answer}</div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function renderQuiz() {
+      const quizList = document.getElementById("quizList");
+      document.getElementById("scoreBox").textContent = "";
+      quizList.innerHTML = "";
+
+      currentQuizOrder = shuffleArray(currentClass.questions).map((item) => ({
+        ...item,
+        shuffledOptions: shuffleArray(item.options)
+      }));
+
+      const labels = ["(A)", "(B)", "(C)", "(D)"];
+      currentQuizOrder.forEach((qItem, qIdx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.dataset.qIndex = qIdx;
+
+        const optsHtml = qItem.shuffledOptions
+          .map((opt, oIdx) => `
+            <label class="quiz-option" data-opt="${encodeURIComponent(opt)}">
+              <input type="radio" name="quiz_q_${qIdx}" value="${encodeURIComponent(opt)}" />
+              <span>${labels[oIdx] || ""} ${opt}</span>
+            </label>
+          `).join("");
+
+        card.innerHTML = `
+          <div class="q-title">${qIdx + 1}. ${qItem.q.replace(/^[০-৯0-9]+\.\s*/, "")}</div>
+          <div class="q-ref">${qItem.ref}</div>
+          <div class="options-list">${optsHtml}</div>
+        `;
+        quizList.appendChild(card);
+      });
+    }
+
+    function submitQuiz() {
+      let correctCount = 0;
+      const total = currentQuizOrder.length;
+
+      currentQuizOrder.forEach((qItem, qIdx) => {
+        const card = document.querySelector(`.q-card[data-q-index="${qIdx}"]`);
+        const selectedInput = card.querySelector(`input[name="quiz_q_${qIdx}"]:checked`);
+        const selectedVal = selectedInput ? decodeURIComponent(selectedInput.value) : null;
+
+        card.querySelectorAll(".quiz-option").forEach((labelEl) => {
+          labelEl.classList.remove("correct", "wrong");
+          const optVal = decodeURIComponent(labelEl.dataset.opt);
+          if (optVal === qItem.answer) labelEl.classList.add("correct");
+          else if (selectedVal && optVal === selectedVal && optVal !== qItem.answer) labelEl.classList.add("wrong");
+        });
+
+        if (selectedVal === qItem.answer) correctCount++;
+      });
+
+      document.getElementById("scoreBox").textContent =
+        `তোমার স্কোর: ${total} এর মধ্যে ${correctCount} টি সঠিক হয়েছে!`;
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(classesData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "rakib-gk-zone-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (Array.isArray(imported)) {
+            classesData = imported;
+            saveClassesToStorage();
+            alert("ব্যাকআপ সফলভাবে রিস্টোর হয়েছে!");
+            showHome();
+          }
+        } catch (err) {
+          alert("ফাইলটি সঠিক নয়!");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    renderHome();
+  </script>
+</body>
+</html>
