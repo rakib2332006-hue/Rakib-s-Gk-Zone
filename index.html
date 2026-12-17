@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="bn"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rakib's GK Zone</title>
   <style>
     :root {
@@ -197,25 +196,23 @@
         <button id="adminAddBtn" class="btn active hidden" onclick="openAddClass()">➕ নতুন ক্লাস যোগ করো</button>
         <button id="adminExitBtn" class="btn hidden" onclick="exitAdmin()">🔒 অ্যাডমিন লক করো</button>
       </div>
-      <div id="statusBadge" style="font-size:0.88rem; color:var(--muted); font-weight:600;">
-        পাবলিক ভিউ
-      </div>
+      <div id="statusBadge" style="font-size:0.88rem; color:var(--muted); font-weight:600;">পাবলিক ভিউ</div>
     </div>
 
     <!-- Home View -->
-    <section id="homeView">
+    <section id="homeView" class="hidden">
       <div id="classGrid" class="class-grid"></div>
     </section>
 
     <!-- Add Class View (Admin Only) -->
-    <section id="addClassView" class="hidden">
+    <section id="addClassView" class="">
       <div class="panel">
         <h3>➕ নতুন ক্লাস তৈরি করো</h3>
         <label style="font-weight:600; display:block; margin-bottom:4px;">ক্লাসের নাম:</label>
-        <input id="newClassTitle" class="input-field" placeholder="যেমন: ক্লাস ৩" />
+        <input id="newClassTitle" class="input-field" placeholder="যেমন: ক্লাস ৩">
 
         <label style="font-weight:600; display:block; margin-bottom:4px;">টপিক বা ছোট বিবরণ:</label>
-        <input id="newClassSubtitle" class="input-field" placeholder="যেমন: বাংলাদেশের নদী ও নদ-নদী (৫০টি MCQ)" />
+        <input id="newClassSubtitle" class="input-field" placeholder="যেমন: বাংলাদেশের নদী ও নদ-নদী (৫০টি MCQ)">
 
         <div class="help-box">
           <strong>প্রশ্ন পেস্ট করার ফরম্যাট:</strong>
@@ -245,23 +242,113 @@
     <!-- Class View -->
     <section id="classView" class="hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <h2 id="activeClassLabel" style="color:var(--primary-dark);"></h2>
+        <h2 id="activeClassLabel" style="color:var(--primary-dark);">ক্লাস ২</h2>
       </div>
       <div class="mode-switch">
-        <button id="studyTabBtn" class="btn active" onclick="switchMode('study')">📖 পড়ার অংশ (উত্তরসহ)</button>
-        <button id="quizTabBtn" class="btn" onclick="switchMode('quiz')">📝 কুইজ পরীক্ষা</button>
-        <button id="shuffleQuizBtn" class="btn hidden" onclick="renderQuiz()">🔀 নতুন করে শাফেল করো</button>
+        <button id="studyTabBtn" class="btn" onclick="switchMode('study')">📖 পড়ার অংশ (উত্তরসহ)</button>
+        <button id="quizTabBtn" class="btn active" onclick="switchMode('quiz')">📝 কুইজ পরীক্ষা</button>
+        <button id="shuffleQuizBtn" class="btn" onclick="renderQuiz()">🔀 নতুন করে শাফেল করো</button>
       </div>
 
-      <div id="studySection">
-        <input type="text" id="searchInput" class="search-box" placeholder="প্রশ্ন বা টপিক লিখে খুঁজো..." oninput="renderStudy()" />
-        <div id="studyList"></div>
+      <div id="studySection" class="hidden">
+        <input type="text" id="searchInput" class="search-box" placeholder="প্রশ্ন বা টপিক লিখে খুঁজো..." oninput="renderStudy()">
+        <div id="studyList"><div class="q-card">
+          <div class="q-title">১. বাংলাদেশের একমাত্র প্রবাল দ্বীপের নাম কী?</div>
+          <div class="q-ref">[24 BCS / DU-D : 02-03]</div>
+          <div class="options-list"><div class="opt-item">(A) সেন্টমার্টিন</div><div class="opt-item">(B) মহেশখালী</div><div class="opt-item">(C) হাতিয়া</div><div class="opt-item">(D) সন্দ্বীপ</div></div>
+          <div class="ans-badge">সঠিক উত্তর: সেন্টমার্টিন</div>
+        </div><div class="q-card">
+          <div class="q-title">২. বাংলাদেশের সর্ব দক্ষিণের দ্বীপ কোনটি?</div>
+          <div class="q-ref">[BSc Nursing : 23-24]</div>
+          <div class="options-list"><div class="opt-item">(A) সন্দ্বীপ</div><div class="opt-item">(B) মনপুরা দ্বীপ</div><div class="opt-item">(C) সেন্টমার্টিন দ্বীপ</div><div class="opt-item">(D) ছেঁড়া দ্বীপ</div></div>
+          <div class="ans-badge">সঠিক উত্তর: ছেঁড়া দ্বীপ</div>
+        </div><div class="q-card">
+          <div class="q-title">৩. বাংলার সর্বপ্রাচীন জনপদের নাম কী?</div>
+          <div class="q-ref">[BCS: 44, 43, 41]</div>
+          <div class="options-list"><div class="opt-item">(A) পুণ্ড্র</div><div class="opt-item">(B) তাম্র</div><div class="opt-item">(C) গৌড়</div><div class="opt-item">(D) হরিকেল</div></div>
+          <div class="ans-badge">সঠিক উত্তর: পুণ্ড্র</div>
+        </div></div>
       </div>
 
-      <div id="quizSection" class="hidden">
-        <div id="quizList"></div>
+      <div id="quizSection" class="">
+        <div id="quizList"><div class="q-card" data-q-index="0" data-answered="true">
+          <div class="q-title">1. বাংলাদেশের সর্ব দক্ষিণের দ্বীপ কোনটি?</div>
+          <div class="q-ref">[BSc Nursing : 23-24]</div>
+          <div class="options-list">
+            <label class="quiz-option correct" data-opt="%E0%A6%9B%E0%A7%87%E0%A6%81%E0%A7%9C%E0%A6%BE%20%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA">
+              <input type="radio" name="quiz_q_0" value="%E0%A6%9B%E0%A7%87%E0%A6%81%E0%A7%9C%E0%A6%BE%20%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA" onchange="selectQuizAnswer(0, this.value)" disabled="">
+              <span>(A) ছেঁড়া দ্বীপ</span>
+            </label>
+          
+            <label class="quiz-option" data-opt="%E0%A6%AE%E0%A6%A8%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%BE%20%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA">
+              <input type="radio" name="quiz_q_0" value="%E0%A6%AE%E0%A6%A8%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%BE%20%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA" onchange="selectQuizAnswer(0, this.value)" disabled="">
+              <span>(B) মনপুরা দ্বীপ</span>
+            </label>
+          
+            <label class="quiz-option wrong" data-opt="%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA">
+              <input type="radio" name="quiz_q_0" value="%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA" onchange="selectQuizAnswer(0, this.value)" disabled="">
+              <span>(C) সেন্টমার্টিন দ্বীপ</span>
+            </label>
+          
+            <label class="quiz-option" data-opt="%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA">
+              <input type="radio" name="quiz_q_0" value="%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA" onchange="selectQuizAnswer(0, this.value)" disabled="">
+              <span>(D) সন্দ্বীপ</span>
+            </label>
+          </div>
+          <div class="quiz-feedback wrong-feedback">❌ ভুল উত্তর! সঠিক উত্তর: ছেঁড়া দ্বীপ</div>
+        </div><div class="q-card" data-q-index="1" data-answered="true">
+          <div class="q-title">2. বাংলাদেশের একমাত্র প্রবাল দ্বীপের নাম কী?</div>
+          <div class="q-ref">[24 BCS / DU-D : 02-03]</div>
+          <div class="options-list">
+            <label class="quiz-option" data-opt="%E0%A6%AE%E0%A6%B9%E0%A7%87%E0%A6%B6%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80">
+              <input type="radio" name="quiz_q_1" value="%E0%A6%AE%E0%A6%B9%E0%A7%87%E0%A6%B6%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80" onchange="selectQuizAnswer(1, this.value)" disabled="">
+              <span>(A) মহেশখালী</span>
+            </label>
+          
+            <label class="quiz-option correct" data-opt="%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8">
+              <input type="radio" name="quiz_q_1" value="%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8" onchange="selectQuizAnswer(1, this.value)" disabled="">
+              <span>(B) সেন্টমার্টিন</span>
+            </label>
+          
+            <label class="quiz-option" data-opt="%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA">
+              <input type="radio" name="quiz_q_1" value="%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA" onchange="selectQuizAnswer(1, this.value)" disabled="">
+              <span>(C) সন্দ্বীপ</span>
+            </label>
+          
+            <label class="quiz-option" data-opt="%E0%A6%B9%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A7%9F%E0%A6%BE">
+              <input type="radio" name="quiz_q_1" value="%E0%A6%B9%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A7%9F%E0%A6%BE" onchange="selectQuizAnswer(1, this.value)" disabled="">
+              <span>(D) হাতিয়া</span>
+            </label>
+          </div>
+          <div class="quiz-feedback correct-feedback">✅ সঠিক উত্তর! খুব ভালো!</div>
+        </div><div class="q-card" data-q-index="2">
+          <div class="q-title">3. বাংলার সর্বপ্রাচীন জনপদের নাম কী?</div>
+          <div class="q-ref">[BCS: 44, 43, 41]</div>
+          <div class="options-list">
+            <label class="quiz-option" data-opt="%E0%A6%97%E0%A7%8C%E0%A7%9C">
+              <input type="radio" name="quiz_q_2" value="%E0%A6%97%E0%A7%8C%E0%A7%9C" onchange="selectQuizAnswer(2, this.value)">
+              <span>(A) গৌড়</span>
+            </label>
+          
+            <label class="quiz-option" data-opt="%E0%A6%B9%E0%A6%B0%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%B2">
+              <input type="radio" name="quiz_q_2" value="%E0%A6%B9%E0%A6%B0%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%B2" onchange="selectQuizAnswer(2, this.value)">
+              <span>(B) হরিকেল</span>
+            </label>
+          
+            <label class="quiz-option" data-opt="%E0%A6%A4%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%B0">
+              <input type="radio" name="quiz_q_2" value="%E0%A6%A4%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%B0" onchange="selectQuizAnswer(2, this.value)">
+              <span>(C) তাম্র</span>
+            </label>
+          
+            <label class="quiz-option" data-opt="%E0%A6%AA%E0%A7%81%E0%A6%A3%E0%A7%8D%E0%A6%A1%E0%A7%8D%E0%A6%B0">
+              <input type="radio" name="quiz_q_2" value="%E0%A6%AA%E0%A7%81%E0%A6%A3%E0%A7%8D%E0%A6%A1%E0%A7%8D%E0%A6%B0" onchange="selectQuizAnswer(2, this.value)">
+              <span>(D) পুণ্ড্র</span>
+            </label>
+          </div>
+          <div class="quiz-feedback hidden"></div>
+        </div></div>
         <div class="quiz-footer">
-          <div id="scoreBox" class="score-box"></div>
+          <div id="scoreBox" class="score-box">উত্তর দিয়েছ: 2/3 | সঠিক: 1টি | ভুল: 1টি</div>
         </div>
       </div>
     </section>
@@ -271,54 +358,7 @@
     <button class="btn" style="padding: 4px 8px; font-size: 0.75rem; background: transparent; color: var(--muted);" onclick="unlockAdmin()">⚙️ অ্যাডমিন প্যানেল</button>
   </footer>
 
-  <script id="gk-classes-data" type="application/json">
-[
-  {
-    "id": "class-1",
-    "title": "ক্লাস ১",
-    "subtitle": "সাধারণ জ্ঞান অনুশীলন প্যাক",
-    "questions": [
-      {
-        "q": "১. বাংলাদেশের সংবিধানের মূলনীতি কয়টি?",
-        "ref": "[নমুনা প্রশ্ন - ক্লাস ১]",
-        "options": ["৩টি", "৪টি", "৫টি", "৬টি"],
-        "answer": "৪টি"
-      },
-      {
-        "q": "২. বাংলাদেশের জাতীয় সংসদের মোট আসন সংখ্যা কত?",
-        "ref": "[নমুনা প্রশ্ন - ক্লাস ১]",
-        "options": ["৩০০টি", "৩৩০টি", "৩৫০টি", "৩৬০টি"],
-        "answer": "৩৫০টি"
-      }
-    ]
-  },
-  {
-    "id": "class-2",
-    "title": "ক্লাস ২",
-    "subtitle": "বাংলাদেশের জনপদ ও ভৌগোলিক পরিচিতি",
-    "questions": [
-      {
-        "q": "১. বাংলাদেশের একমাত্র প্রবাল দ্বীপের নাম কী?",
-        "ref": "[24 BCS / DU-D : 02-03]",
-        "options": ["সেন্টমার্টিন", "মহেশখালী", "হাতিয়া", "সন্দ্বীপ"],
-        "answer": "সেন্টমার্টিন"
-      },
-      {
-        "q": "২. বাংলাদেশের সর্ব দক্ষিণের দ্বীপ কোনটি?",
-        "ref": "[BSc Nursing : 23-24]",
-        "options": ["সন্দ্বীপ", "মনপুরা দ্বীপ", "সেন্টমার্টিন দ্বীপ", "ছেঁড়া দ্বীপ"],
-        "answer": "ছেঁড়া দ্বীপ"
-      },
-      {
-        "q": "৩. বাংলার সর্বপ্রাচীন জনপদের নাম কী?",
-        "ref": "[BCS: 44, 43, 41]",
-        "options": ["পুণ্ড্র", "তাম্র", "গৌড়", "হরিকেল"],
-        "answer": "পুণ্ড্র"
-      }
-    ]
-  }
-]
-  </script>
+  <script id="gk-classes-data" type="application/json">[]</script>
 
   <script>
     const ADMIN_PIN = "2171";
@@ -676,5 +716,5 @@
 
     renderHome();
   </script>
-</body>
-</html>
+
+</body></html>
