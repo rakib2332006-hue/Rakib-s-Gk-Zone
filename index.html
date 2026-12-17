@@ -296,12 +296,10 @@
       <div class="score-box" id="liveScoreDisplay">সঠিক: 0 | ভুল: 0</div>
     </div>
 
-    <!-- সব ক্লাস -->
     <section id="homeView">
       <div class="grid-classes" id="classList"></div>
     </section>
 
-    <!-- কুইজ -->
     <section id="quizView" class="hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
         <h2 id="activeClassTitle" style="color:var(--primary-dark);"></h2>
@@ -310,7 +308,6 @@
       <div id="questionsContainer"></div>
     </section>
 
-    <!-- অ্যাডমিন প্যানেল -->
     <section id="adminView" class="panel hidden">
       <h2 style="margin-bottom:12px; color:var(--primary-dark);">⚙️ অ্যাডমিন প্যানেল</h2>
 
@@ -359,7 +356,6 @@
     </div>
   </div>
 
-  <!-- সংরক্ষিত কুইজ ডেটা -->
   <script id="QUIZ_DATA_STORE" type="application/json">
 [
   {
@@ -496,7 +492,6 @@
       });
     }
 
-    // ক্লিক করার সাথে সাথে তাৎক্ষণিক সঠিক/ভুল উত্তর দেখানো
     function handleInstantAnswer(qIdx, chosenIdx, correctIdx, optsWrap, feedbackEl, optionsArr) {
       if (answeredMap[qIdx]) return;
 
