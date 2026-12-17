@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="bn"><head>
+<html lang="bn">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rakib's GK Zone</title>
@@ -200,12 +201,12 @@
     </div>
 
     <!-- Home View -->
-    <section id="homeView" class="hidden">
+    <section id="homeView">
       <div id="classGrid" class="class-grid"></div>
     </section>
 
     <!-- Add Class View (Admin Only) -->
-    <section id="addClassView" class="">
+    <section id="addClassView" class="hidden">
       <div class="panel">
         <h3>➕ নতুন ক্লাস তৈরি করো</h3>
         <label style="font-weight:600; display:block; margin-bottom:4px;">ক্লাসের নাম:</label>
@@ -242,7 +243,7 @@
     <!-- Class View -->
     <section id="classView" class="hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <h2 id="activeClassLabel" style="color:var(--primary-dark);">ক্লাস ২</h2>
+        <h2 id="activeClassLabel" style="color:var(--primary-dark);"></h2>
       </div>
       <div class="mode-switch">
         <button id="studyTabBtn" class="btn" onclick="switchMode('study')">📖 পড়ার অংশ (উত্তরসহ)</button>
@@ -252,103 +253,13 @@
 
       <div id="studySection" class="hidden">
         <input type="text" id="searchInput" class="search-box" placeholder="প্রশ্ন বা টপিক লিখে খুঁজো..." oninput="renderStudy()">
-        <div id="studyList"><div class="q-card">
-          <div class="q-title">১. বাংলাদেশের একমাত্র প্রবাল দ্বীপের নাম কী?</div>
-          <div class="q-ref">[24 BCS / DU-D : 02-03]</div>
-          <div class="options-list"><div class="opt-item">(A) সেন্টমার্টিন</div><div class="opt-item">(B) মহেশখালী</div><div class="opt-item">(C) হাতিয়া</div><div class="opt-item">(D) সন্দ্বীপ</div></div>
-          <div class="ans-badge">সঠিক উত্তর: সেন্টমার্টিন</div>
-        </div><div class="q-card">
-          <div class="q-title">২. বাংলাদেশের সর্ব দক্ষিণের দ্বীপ কোনটি?</div>
-          <div class="q-ref">[BSc Nursing : 23-24]</div>
-          <div class="options-list"><div class="opt-item">(A) সন্দ্বীপ</div><div class="opt-item">(B) মনপুরা দ্বীপ</div><div class="opt-item">(C) সেন্টমার্টিন দ্বীপ</div><div class="opt-item">(D) ছেঁড়া দ্বীপ</div></div>
-          <div class="ans-badge">সঠিক উত্তর: ছেঁড়া দ্বীপ</div>
-        </div><div class="q-card">
-          <div class="q-title">৩. বাংলার সর্বপ্রাচীন জনপদের নাম কী?</div>
-          <div class="q-ref">[BCS: 44, 43, 41]</div>
-          <div class="options-list"><div class="opt-item">(A) পুণ্ড্র</div><div class="opt-item">(B) তাম্র</div><div class="opt-item">(C) গৌড়</div><div class="opt-item">(D) হরিকেল</div></div>
-          <div class="ans-badge">সঠিক উত্তর: পুণ্ড্র</div>
-        </div></div>
+        <div id="studyList"></div>
       </div>
 
-      <div id="quizSection" class="">
-        <div id="quizList"><div class="q-card" data-q-index="0" data-answered="true">
-          <div class="q-title">1. বাংলাদেশের সর্ব দক্ষিণের দ্বীপ কোনটি?</div>
-          <div class="q-ref">[BSc Nursing : 23-24]</div>
-          <div class="options-list">
-            <label class="quiz-option correct" data-opt="%E0%A6%9B%E0%A7%87%E0%A6%81%E0%A7%9C%E0%A6%BE%20%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA">
-              <input type="radio" name="quiz_q_0" value="%E0%A6%9B%E0%A7%87%E0%A6%81%E0%A7%9C%E0%A6%BE%20%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA" onchange="selectQuizAnswer(0, this.value)" disabled="">
-              <span>(A) ছেঁড়া দ্বীপ</span>
-            </label>
-          
-            <label class="quiz-option" data-opt="%E0%A6%AE%E0%A6%A8%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%BE%20%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA">
-              <input type="radio" name="quiz_q_0" value="%E0%A6%AE%E0%A6%A8%E0%A6%AA%E0%A7%81%E0%A6%B0%E0%A6%BE%20%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA" onchange="selectQuizAnswer(0, this.value)" disabled="">
-              <span>(B) মনপুরা দ্বীপ</span>
-            </label>
-          
-            <label class="quiz-option wrong" data-opt="%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA">
-              <input type="radio" name="quiz_q_0" value="%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8%20%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA" onchange="selectQuizAnswer(0, this.value)" disabled="">
-              <span>(C) সেন্টমার্টিন দ্বীপ</span>
-            </label>
-          
-            <label class="quiz-option" data-opt="%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA">
-              <input type="radio" name="quiz_q_0" value="%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA" onchange="selectQuizAnswer(0, this.value)" disabled="">
-              <span>(D) সন্দ্বীপ</span>
-            </label>
-          </div>
-          <div class="quiz-feedback wrong-feedback">❌ ভুল উত্তর! সঠিক উত্তর: ছেঁড়া দ্বীপ</div>
-        </div><div class="q-card" data-q-index="1" data-answered="true">
-          <div class="q-title">2. বাংলাদেশের একমাত্র প্রবাল দ্বীপের নাম কী?</div>
-          <div class="q-ref">[24 BCS / DU-D : 02-03]</div>
-          <div class="options-list">
-            <label class="quiz-option" data-opt="%E0%A6%AE%E0%A6%B9%E0%A7%87%E0%A6%B6%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80">
-              <input type="radio" name="quiz_q_1" value="%E0%A6%AE%E0%A6%B9%E0%A7%87%E0%A6%B6%E0%A6%96%E0%A6%BE%E0%A6%B2%E0%A7%80" onchange="selectQuizAnswer(1, this.value)" disabled="">
-              <span>(A) মহেশখালী</span>
-            </label>
-          
-            <label class="quiz-option correct" data-opt="%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8">
-              <input type="radio" name="quiz_q_1" value="%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%9F%E0%A6%BF%E0%A6%A8" onchange="selectQuizAnswer(1, this.value)" disabled="">
-              <span>(B) সেন্টমার্টিন</span>
-            </label>
-          
-            <label class="quiz-option" data-opt="%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA">
-              <input type="radio" name="quiz_q_1" value="%E0%A6%B8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA" onchange="selectQuizAnswer(1, this.value)" disabled="">
-              <span>(C) সন্দ্বীপ</span>
-            </label>
-          
-            <label class="quiz-option" data-opt="%E0%A6%B9%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A7%9F%E0%A6%BE">
-              <input type="radio" name="quiz_q_1" value="%E0%A6%B9%E0%A6%BE%E0%A6%A4%E0%A6%BF%E0%A7%9F%E0%A6%BE" onchange="selectQuizAnswer(1, this.value)" disabled="">
-              <span>(D) হাতিয়া</span>
-            </label>
-          </div>
-          <div class="quiz-feedback correct-feedback">✅ সঠিক উত্তর! খুব ভালো!</div>
-        </div><div class="q-card" data-q-index="2">
-          <div class="q-title">3. বাংলার সর্বপ্রাচীন জনপদের নাম কী?</div>
-          <div class="q-ref">[BCS: 44, 43, 41]</div>
-          <div class="options-list">
-            <label class="quiz-option" data-opt="%E0%A6%97%E0%A7%8C%E0%A7%9C">
-              <input type="radio" name="quiz_q_2" value="%E0%A6%97%E0%A7%8C%E0%A7%9C" onchange="selectQuizAnswer(2, this.value)">
-              <span>(A) গৌড়</span>
-            </label>
-          
-            <label class="quiz-option" data-opt="%E0%A6%B9%E0%A6%B0%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%B2">
-              <input type="radio" name="quiz_q_2" value="%E0%A6%B9%E0%A6%B0%E0%A6%BF%E0%A6%95%E0%A7%87%E0%A6%B2" onchange="selectQuizAnswer(2, this.value)">
-              <span>(B) হরিকেল</span>
-            </label>
-          
-            <label class="quiz-option" data-opt="%E0%A6%A4%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%B0">
-              <input type="radio" name="quiz_q_2" value="%E0%A6%A4%E0%A6%BE%E0%A6%AE%E0%A7%8D%E0%A6%B0" onchange="selectQuizAnswer(2, this.value)">
-              <span>(C) তাম্র</span>
-            </label>
-          
-            <label class="quiz-option" data-opt="%E0%A6%AA%E0%A7%81%E0%A6%A3%E0%A7%8D%E0%A6%A1%E0%A7%8D%E0%A6%B0">
-              <input type="radio" name="quiz_q_2" value="%E0%A6%AA%E0%A7%81%E0%A6%A3%E0%A7%8D%E0%A6%A1%E0%A7%8D%E0%A6%B0" onchange="selectQuizAnswer(2, this.value)">
-              <span>(D) পুণ্ড্র</span>
-            </label>
-          </div>
-          <div class="quiz-feedback hidden"></div>
-        </div></div>
+      <div id="quizSection" class="hidden">
+        <div id="quizList"></div>
         <div class="quiz-footer">
-          <div id="scoreBox" class="score-box">উত্তর দিয়েছ: 2/3 | সঠিক: 1টি | ভুল: 1টি</div>
+          <div id="scoreBox" class="score-box"></div>
         </div>
       </div>
     </section>
@@ -358,18 +269,63 @@
     <button class="btn" style="padding: 4px 8px; font-size: 0.75rem; background: transparent; color: var(--muted);" onclick="unlockAdmin()">⚙️ অ্যাডমিন প্যানেল</button>
   </footer>
 
-  <script id="gk-classes-data" type="application/json">[]</script>
+  <script id="gk-classes-data" type="application/json">
+[
+  {
+    "id": "class-demo-2",
+    "title": "ক্লাস ২",
+    "subtitle": "বাংলাদেশের ভূগোল ও ইতিহাস",
+    "questions": [
+      {
+        "q": "১. বাংলাদেশের একমাত্র প্রবাল দ্বীপের নাম কী?",
+        "ref": "[24 BCS / DU-D : 02-03]",
+        "options": ["সেন্টমার্টিন", "মহেশখালী", "হাতিয়া", "সন্দ্বীপ"],
+        "answer": "সেন্টমার্টিন"
+      },
+      {
+        "q": "২. বাংলাদেশের সর্ব দক্ষিণের দ্বীপ কোনটি?",
+        "ref": "[BSc Nursing : 23-24]",
+        "options": ["সন্দ্বীপ", "মনপুরা দ্বীপ", "সেন্টমার্টিন দ্বীপ", "ছেঁড়া দ্বীপ"],
+        "answer": "ছেঁড়া দ্বীপ"
+      },
+      {
+        "q": "৩. বাংলার সর্বপ্রাচীন জনপদের নাম কী?",
+        "ref": "[BCS: 44, 43, 41]",
+        "options": ["পুণ্ড্র", "তাম্র", "গৌড়", "হরিকেল"],
+        "answer": "পুণ্ড্র"
+      }
+    ]
+  }
+]
+  </script>
 
   <script>
     const ADMIN_PIN = "2171";
     let isAdmin = false;
-    let classesData = JSON.parse(document.getElementById("gk-classes-data").textContent);
+    let classesData = [];
     let currentClass = null;
     let currentQuizOrder = [];
 
-    // Live quiz score tracking
     let answeredQuizCount = 0;
     let correctQuizCount = 0;
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function loadClassesFromStore() {
+      try {
+        const raw = document.getElementById("gk-classes-data").textContent.trim();
+        const parsed = JSON.parse(raw);
+        classesData = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        classesData = [];
+      }
+    }
 
     function updateAdminUI() {
       document.getElementById("adminAddBtn").classList.toggle("hidden", !isAdmin);
@@ -487,6 +443,7 @@
         questions
       });
 
+      document.getElementById("gk-classes-data").textContent = JSON.stringify(classesData, null, 2);
       alert(`${title} যুক্ত হয়েছে (${questions.length}টি প্রশ্ন)। অন্য সবার জন্য লাইভ করতে "সবার জন্য লাইভ কোড কপি করো" বাটনে ক্লিক করো।`);
       showHome();
     }
@@ -495,6 +452,7 @@
       if (!isAdmin) return;
       if (!confirm("তুমি কি নিশ্চিত এই ক্লাসটি মুছে ফেলতে চাও?")) return;
       classesData = classesData.filter((c) => c.id !== id);
+      document.getElementById("gk-classes-data").textContent = JSON.stringify(classesData, null, 2);
       renderHome();
     }
 
@@ -504,7 +462,14 @@
       isAdmin = false;
       updateAdminUI();
 
+      // কপি করার আগে ডাইনামিক ভিউগুলো পরিষ্কার ও লুকানো হচ্ছে
+      hideAllViews();
+      document.getElementById("homeView").classList.remove("hidden");
+      document.getElementById("studyList").innerHTML = "";
+      document.getElementById("quizList").innerHTML = "";
+      document.getElementById("scoreBox").textContent = "";
       document.getElementById("gk-classes-data").textContent = JSON.stringify(classesData, null, 2);
+
       const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
 
       navigator.clipboard.writeText(fullHtml).then(() => {
@@ -515,27 +480,33 @@
 
       isAdmin = wasAdmin;
       updateAdminUI();
+      openAddClass();
     }
 
     function renderHome() {
       const grid = document.getElementById("classGrid");
       grid.innerHTML = "";
 
+      if (classesData.length === 0) {
+        grid.innerHTML = `<div class="class-card"><p class="meta">এখনও কোনো ক্লাস যুক্ত করা হয়নি।</p></div>`;
+        return;
+      }
+
       classesData.forEach((cls) => {
         const card = document.createElement("div");
         card.className = "class-card";
         const deleteBtnHtml = isAdmin
-          ? `<button class="btn danger" onclick="deleteClass('${cls.id}')">মুছো</button>`
+          ? `<button class="btn danger" onclick="deleteClass('${escapeHtml(cls.id)}')">মুছো</button>`
           : "";
 
         card.innerHTML = `
           <div>
-            <h2>${cls.title}</h2>
-            <p class="meta">${cls.subtitle}</p>
+            <h2>${escapeHtml(cls.title)}</h2>
+            <p class="meta">${escapeHtml(cls.subtitle)}</p>
             <p class="meta" style="margin-top:6px;">মোট প্রশ্ন: <strong>${cls.questions.length}টি</strong></p>
           </div>
           <div class="card-btns">
-            <button class="btn primary" onclick="openClass('${cls.id}')">শুরু করো →</button>
+            <button class="btn primary" onclick="openClass('${escapeHtml(cls.id)}')">শুরু করো →</button>
             ${deleteBtnHtml}
           </div>
         `;
@@ -579,6 +550,7 @@
     }
 
     function renderStudy() {
+      if (!currentClass) return;
       const list = document.getElementById("studyList");
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       list.innerHTML = "";
@@ -600,20 +572,20 @@
         const card = document.createElement("div");
         card.className = "q-card";
         const optsHtml = item.options
-          .map((opt, idx) => `<div class="opt-item">${labels[idx] || ""} ${opt}</div>`)
+          .map((opt, idx) => `<div class="opt-item">${labels[idx] || ""} ${escapeHtml(opt)}</div>`)
           .join("");
         card.innerHTML = `
-          <div class="q-title">${item.q}</div>
-          <div class="q-ref">${item.ref}</div>
+          <div class="q-title">${escapeHtml(item.q)}</div>
+          <div class="q-ref">${escapeHtml(item.ref)}</div>
           <div class="options-list">${optsHtml}</div>
-          <div class="ans-badge">সঠিক উত্তর: ${item.answer}</div>
+          <div class="ans-badge">সঠিক উত্তর: ${escapeHtml(item.answer)}</div>
         `;
         list.appendChild(card);
       });
     }
 
-    // Render quiz with shuffled questions and options
     function renderQuiz() {
+      if (!currentClass) return;
       const quizList = document.getElementById("quizList");
       document.getElementById("scoreBox").textContent = "";
       quizList.innerHTML = "";
@@ -642,13 +614,13 @@
                 value="${encodeURIComponent(opt)}"
                 onchange="selectQuizAnswer(${qIdx}, this.value)"
               />
-              <span>${labels[oIdx] || ""} ${opt}</span>
+              <span>${labels[oIdx] || ""} ${escapeHtml(opt)}</span>
             </label>
           `).join("");
 
         card.innerHTML = `
-          <div class="q-title">${qIdx + 1}. ${qItem.q.replace(/^[০-৯0-9]+\.\s*/, "")}</div>
-          <div class="q-ref">${qItem.ref}</div>
+          <div class="q-title">${qIdx + 1}. ${escapeHtml(qItem.q.replace(/^[০-৯0-9]+\.\s*/, ""))}</div>
+          <div class="q-ref">${escapeHtml(qItem.ref)}</div>
           <div class="options-list">${optsHtml}</div>
           <div class="quiz-feedback hidden"></div>
         `;
@@ -659,12 +631,9 @@
       updateQuizScore();
     }
 
-    // Check answer immediately after clicking an option
     function selectQuizAnswer(qIdx, selectedValue) {
       const qItem = currentQuizOrder[qIdx];
-      const card = document.querySelector(
-        `.q-card[data-q-index="${qIdx}"]`
-      );
+      const card = document.querySelector(`.q-card[data-q-index="${qIdx}"]`);
 
       if (!qItem || !card || card.dataset.answered === "true") return;
 
@@ -672,17 +641,12 @@
       const isCorrect = selectedVal === qItem.answer;
 
       card.dataset.answered = "true";
-
       answeredQuizCount++;
-
-      if (isCorrect) {
-        correctQuizCount++;
-      }
+      if (isCorrect) correctQuizCount++;
 
       card.querySelectorAll(".quiz-option").forEach((labelEl) => {
         const optVal = decodeURIComponent(labelEl.dataset.opt);
         const input = labelEl.querySelector("input");
-
         input.disabled = true;
 
         if (optVal === qItem.answer) {
@@ -706,15 +670,14 @@
       updateQuizScore();
     }
 
-    // Update score live
     function updateQuizScore() {
       const total = currentQuizOrder.length;
-
       document.getElementById("scoreBox").textContent =
         `উত্তর দিয়েছ: ${answeredQuizCount}/${total} | সঠিক: ${correctQuizCount}টি | ভুল: ${answeredQuizCount - correctQuizCount}টি`;
     }
 
+    loadClassesFromStore();
     renderHome();
   </script>
-
- </body></html>
+</body>
+</html>
