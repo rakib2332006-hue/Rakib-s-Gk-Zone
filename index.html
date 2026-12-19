@@ -123,6 +123,12 @@
       padding: 9px 12px; border-radius: 9px; border: 1px solid var(--border);
       background: #fafcfb; font-size: 0.95rem;
     }
+    .opt-item.correct-answer {
+      background: #dcfce7;
+      border: 1px solid #22c55e;
+      color: #166534;
+      font-weight: 600;
+    }
     .ans-badge {
       margin-top: 8px; padding: 8px 12px; border-radius: 9px;
       background: var(--right-bg); color: #166534; font-weight: 700;
@@ -236,6 +242,7 @@
 
     <!-- Add Class View (Admin Only) -->
     <section id="addClassView" class="hidden">
+      <button class="btn" style="margin-bottom:14px;" onclick="showHome()">← Back</button>
       <div class="panel">
         <h3>➕ নতুন ক্লাস তৈরি করো</h3>
         <label style="font-weight:600; display:block; margin-bottom:4px;">ক্লাসের নাম:</label>
@@ -273,6 +280,7 @@
     <section id="classView" class="hidden">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
         <h2 id="activeClassLabel" style="color:var(--primary-dark);">ক্লাস 2</h2>
+        <button class="btn" onclick="showHome()">← Back</button>
       </div>
       <div class="mode-switch">
         <button id="studyTabBtn" class="btn active" onclick="switchMode('study')">📖 পড়ার অংশ (উত্তরসহ)</button>
@@ -3268,7 +3276,11 @@
         const card = document.createElement("div");
         card.className = "q-card";
         const optsHtml = item.options
-          .map((opt, idx) => `<div class="opt-item">${labels[idx] || ""} ${escapeHtml(opt)}</div>`)
+          .map((opt, idx) => `
+            <div class="opt-item ${opt === item.answer ? "correct-answer" : ""}">
+              ${labels[idx] || ""} ${escapeHtml(opt)}
+            </div>
+          `)
           .join("");
         card.innerHTML = `
           <div class="q-title">${escapeHtml(item.q)}</div>
@@ -3375,17 +3387,4 @@
     loadClassesFromStore();
     renderHome();
   </script>
-
-
-
-
-
-
-
-
-
-
-
-
-
 </body></html>
