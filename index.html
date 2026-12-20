@@ -20,9 +20,7 @@
       --shadow: 0 8px 24px rgba(15, 118, 110, 0.08);
       --radius: 14px;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: "Hind Siliguri", "SolaimanLipi", system-ui, -apple-system, sans-serif;
       background: var(--bg);
@@ -30,7 +28,6 @@
       line-height: 1.65;
       padding-bottom: 60px;
     }
-
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
@@ -38,12 +35,9 @@
       text-align: center;
       box-shadow: var(--shadow);
     }
-
     header h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; }
     header p { margin-top: 6px; font-size: 0.96rem; opacity: 0.92; }
-
     .container { max-width: 920px; margin: 22px auto 0; padding: 0 16px; }
-
     .topbar {
       display: flex; flex-wrap: wrap; gap: 10px;
       justify-content: space-between; align-items: center;
@@ -51,7 +45,6 @@
       border-radius: var(--radius); border: 1px solid var(--border);
       box-shadow: var(--shadow); margin-bottom: 20px;
     }
-
     .btn {
       border: none; background: var(--surface-alt); color: var(--text);
       padding: 9px 15px; border-radius: 10px; font-size: 0.92rem;
@@ -63,13 +56,24 @@
     .btn.active { background: var(--accent); color: #fff; }
     .btn.danger { background: #fee2e2; color: #b91c1c; }
     .btn.danger:hover { background: #fecaca; }
-
+    .class-header-bar {
+      display: flex; flex-direction: column; align-items: flex-start;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .back-top-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface); color: var(--primary-dark);
+      border: 2px solid var(--primary); padding: 8px 16px;
+      border-radius: 10px; font-weight: 700; box-shadow: var(--shadow);
+    }
+    .back-top-btn:hover {
+      background: var(--surface-alt);
+    }
     .class-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 16px;
     }
-
     .class-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
@@ -78,16 +82,48 @@
     .class-card h2 { font-size: 1.3rem; color: var(--primary-dark); }
     .class-card .meta { font-size: 0.9rem; color: var(--muted); }
     .card-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-
-    .mode-switch { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-
+    .mode-switch {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .mode-box-btn {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+      padding: 14px 16px; border-radius: 12px;
+      border: 2px solid var(--border); background: var(--surface-alt);
+      color: var(--text); cursor: pointer; text-align: left;
+      font-family: inherit; transition: 0.2s ease;
+    }
+    .mode-box-btn:hover {
+      border-color: var(--primary); background: #e3f2e8;
+    }
+    .mode-box-btn .mode-title {
+      font-size: 1.04rem; font-weight: 700;
+    }
+    .mode-box-btn .mode-sub {
+      font-size: 0.82rem; opacity: 0.85; font-weight: 500;
+    }
+    .mode-box-btn.active {
+      background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+      color: #fff; border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.26);
+    }
+    .mode-switch .shuffle-wrap {
+      grid-column: 1 / -1;
+      display: flex; justify-content: flex-end;
+    }
     .search-box, .input-field, .textarea-field {
       width: 100%; padding: 11px 14px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--surface);
       font-size: 0.98rem; font-family: inherit; margin-bottom: 12px;
     }
     .textarea-field { min-height: 210px; resize: vertical; line-height: 1.5; }
-
     .panel {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
@@ -103,7 +139,6 @@
       background: #fff; padding: 8px 10px; border-radius: 8px;
       margin-top: 6px; overflow-x: auto; font-size: 0.85rem; border: 1px solid var(--border);
     }
-
     .q-card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 18px 20px; margin-bottom: 14px;
@@ -114,7 +149,6 @@
       font-size: 0.84rem; color: var(--muted); background: var(--surface-alt);
       display: inline-block; padding: 2px 10px; border-radius: 999px; margin-bottom: 12px;
     }
-
     .options-list {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 8px; margin-bottom: 10px;
@@ -134,7 +168,6 @@
       background: var(--right-bg); color: #166534; font-weight: 700;
       font-size: 0.94rem; border: 1px solid #bbf7d0;
     }
-
     .quiz-option {
       display: flex; align-items: center; gap: 8px; padding: 10px 12px;
       border-radius: 9px; border: 1px solid var(--border); background: #fff;
@@ -159,7 +192,6 @@
     .quiz-option input {
       accent-color: var(--primary);
     }
-
     .quiz-feedback {
       margin-top: 10px;
       padding: 10px 12px;
@@ -177,7 +209,6 @@
       color: #991b1b;
       border: 1px solid #fecaca;
     }
-
     .quiz-footer {
       display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
       justify-content: space-between; background: var(--surface);
@@ -194,7 +225,6 @@
     <h1>Rakib's GK Zone</h1>
     <p>সাধারণ জ্ঞান অনুশীলন ও কুইজ প্ল্যাটফর্ম</p>
   </header>
-
   <div class="container">
     <div class="topbar">
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -204,63 +234,21 @@
       </div>
       <div id="statusBadge" style="font-size:0.88rem; color:var(--muted); font-weight:600;">পাবলিক ভিউ</div>
     </div>
-
     <!-- Home View -->
     <section id="homeView" class="">
-      <div id="classGrid" class="class-grid"><div class="class-card">
-          <div>
-            <h2>ক্লাস 1</h2>
-            <p class="meta">সাধারণ জ্ঞান অনুশীলন</p>
-            <p class="meta" style="margin-top:6px;">মোট প্রশ্ন: <strong>87টি</strong></p>
-          </div>
-          <div class="card-btns">
-            <button class="btn primary" onclick="openClass('class-1797521430246')">শুরু করো →</button>
-            
-          </div>
-        </div><div class="class-card">
-          <div>
-            <h2>ক্লাস 2</h2>
-            <p class="meta">সাধারণ জ্ঞান অনুশীলন</p>
-            <p class="meta" style="margin-top:6px;">মোট প্রশ্ন: <strong>73টি</strong></p>
-          </div>
-          <div class="card-btns">
-            <button class="btn primary" onclick="openClass('class-1797522339013')">শুরু করো →</button>
-            
-          </div>
-        </div><div class="class-card">
-          <div>
-            <h2>ক্লাস 3</h2>
-            <p class="meta">সাধারণ জ্ঞান অনুশীলন</p>
-            <p class="meta" style="margin-top:6px;">মোট প্রশ্ন: <strong>83টি</strong></p>
-          </div>
-          <div class="card-btns">
-            <button class="btn primary" onclick="openClass('class-1797527929647')">শুরু করো →</button>
-            
-          </div>
-        </div><div class="class-card">
-          <div>
-            <h2>ক্লাস 4</h2>
-            <p class="meta">সাধারণ জ্ঞান অনুশীলন</p>
-            <p class="meta" style="margin-top:6px;">মোট প্রশ্ন: <strong>89টি</strong></p>
-          </div>
-          <div class="card-btns">
-            <button class="btn primary" onclick="openClass('class-1797752509689')">শুরু করো →</button>
-            
-          </div>
-        </div></div>
+      <div id="classGrid" class="class-grid"></div>
     </section>
-
     <!-- Add Class View (Admin Only) -->
     <section id="addClassView" class="hidden">
-      <button class="btn" style="margin-bottom:14px;" onclick="showHome()">← Back</button>
+      <div class="class-header-bar">
+        <button class="btn back-top-btn" onclick="showHome()">← Back</button>
+      </div>
       <div class="panel">
         <h3>➕ নতুন ক্লাস তৈরি করো</h3>
         <label style="font-weight:600; display:block; margin-bottom:4px;">ক্লাসের নাম:</label>
         <input id="newClassTitle" class="input-field" placeholder="যেমন: ক্লাস ৩">
-
         <label style="font-weight:600; display:block; margin-bottom:4px;">টপিক বা ছোট বিবরণ:</label>
         <input id="newClassSubtitle" class="input-field" placeholder="যেমন: বাংলাদেশের নদী ও নদ-নদী (৫০টি MCQ)">
-
         <div class="help-box">
           <strong>প্রশ্ন পেস্ট করার ফরম্যাট:</strong>
           <pre>১. বাংলাদেশের দীর্ঘতম নদী কোনটি?
@@ -271,10 +259,8 @@
 ব্রহ্মপুত্র
 উত্তর: মেঘনা</pre>
         </div>
-
         <label style="font-weight:600; display:block; margin-bottom:4px;">এখানে সব প্রশ্ন পেস্ট করো:</label>
         <textarea id="newClassText" class="textarea-field" placeholder="প্রশ্নগুলো এখানে পেস্ট করো..."></textarea>
-
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
           <button class="btn primary" onclick="saveNewClass()">✅ তালিকায় যোগ করো</button>
           <button class="btn" onclick="copyUpdatedHtml()">📋 সবার জন্য লাইভ কোড কপি করো</button>
@@ -285,24 +271,29 @@
         </p>
       </div>
     </section>
-
     <!-- Class View -->
     <section id="classView" class="hidden">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <div class="class-header-bar">
+        <button class="btn back-top-btn" onclick="showHome()">← Back</button>
         <h2 id="activeClassLabel" style="color:var(--primary-dark);">ক্লাস 2</h2>
-        <button class="btn" onclick="showHome()">← Back</button>
       </div>
       <div class="mode-switch">
-        <button id="studyTabBtn" class="btn active" onclick="switchMode('study')">📖 পড়ার অংশ (উত্তরসহ)</button>
-        <button id="quizTabBtn" class="btn" onclick="switchMode('quiz')">📝 কুইজ পরীক্ষা</button>
-        <button id="shuffleQuizBtn" class="btn hidden" onclick="renderQuiz()">🔀 নতুন করে শাফেল করো</button>
+        <button id="studyTabBtn" class="mode-box-btn active" onclick="switchMode('study')">
+          <span class="mode-title">📖 পড়ার অংশ</span>
+          <span class="mode-sub">সঠিক উত্তর ও রেফারেন্সসহ অনুশীলন</span>
+        </button>
+        <button id="quizTabBtn" class="mode-box-btn" onclick="switchMode('quiz')">
+          <span class="mode-title">📝 কুইজ পরীক্ষা</span>
+          <span class="mode-sub">নিজের প্রস্তুতি যাচাই ও লাইভ স্কোর</span>
+        </button>
+        <div class="shuffle-wrap">
+          <button id="shuffleQuizBtn" class="btn hidden" onclick="renderQuiz()">🔀 নতুন করে শাফেল করো</button>
+        </div>
       </div>
-
       <div id="studySection" class="">
         <input type="text" id="searchInput" class="search-box" placeholder="প্রশ্ন বা টপিক লিখে খুঁজো..." oninput="renderStudy()">
         <div id="studyList"></div>
       </div>
-
       <div id="quizSection" class="hidden">
         <div id="quizList"></div>
         <div class="quiz-footer">
@@ -311,11 +302,9 @@
       </div>
     </section>
   </div>
-
   <footer>
     <button class="btn" style="padding: 4px 8px; font-size: 0.75rem; background: transparent; color: var(--muted);" onclick="unlockAdmin()">⚙️ অ্যাডমিন প্যানেল</button>
   </footer>
-
   <script id="gk-classes-data" type="application/json">[
   {
     "id": "class-1797521430246",
@@ -3998,17 +3987,14 @@
     ]
   }
 ]</script>
-
   <script>
     const ADMIN_PIN = "2171";
     let isAdmin = false;
     let classesData = [];
     let currentClass = null;
     let currentQuizOrder = [];
-
     let answeredQuizCount = 0;
     let correctQuizCount = 0;
-
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, "&amp;")
@@ -4016,7 +4002,6 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
-
     function loadClassesFromStore() {
       try {
         const raw = document.getElementById("gk-classes-data").textContent.trim();
@@ -4026,14 +4011,12 @@
         classesData = [];
       }
     }
-
     function updateAdminUI() {
       document.getElementById("adminAddBtn").classList.toggle("hidden", !isAdmin);
       document.getElementById("adminExitBtn").classList.toggle("hidden", !isAdmin);
       document.getElementById("statusBadge").textContent = isAdmin ? "অ্যাডমিন মোড সক্রিয়" : "পাবলিক ভিউ";
       renderHome();
     }
-
     function unlockAdmin() {
       if (isAdmin) {
         openAddClass();
@@ -4048,13 +4031,11 @@
         alert("পিন সঠিক নয়!");
       }
     }
-
     function exitAdmin() {
       isAdmin = false;
       updateAdminUI();
       showHome();
     }
-
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -4063,20 +4044,17 @@
       }
       return copy;
     }
-
     function hideAllViews() {
       document.getElementById("homeView").classList.add("hidden");
       document.getElementById("addClassView").classList.add("hidden");
       document.getElementById("classView").classList.add("hidden");
     }
-
     function showHome() {
       currentClass = null;
       hideAllViews();
       document.getElementById("homeView").classList.remove("hidden");
       renderHome();
     }
-
     function openAddClass() {
       if (!isAdmin) return;
       hideAllViews();
@@ -4085,24 +4063,19 @@
       document.getElementById("newClassSubtitle").value = "";
       document.getElementById("newClassText").value = "";
     }
-
     function parseQuestions(rawText) {
       const blocks = rawText.trim().split(/\n\s*\n/);
       const parsed = [];
-
       blocks.forEach((block) => {
         const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
         if (lines.length < 3) return;
-
         let q = lines[0];
         let ref = "[GK ক্লাস]";
         let idx = 1;
-
         if (lines[1].startsWith("[") && lines[1].endsWith("]")) {
           ref = lines[1];
           idx = 2;
         }
-
         let answer = "";
         const options = [];
         for (let i = idx; i < lines.length; i++) {
@@ -4112,42 +4085,34 @@
             options.push(lines[i].replace(/^(\([A-Da-dক-ঘ]\)|[A-Da-dক-ঘ][\.\)])\s*/, "").trim());
           }
         }
-
         if (options.length >= 2 && answer) {
           parsed.push({ q, ref, options, answer });
         }
       });
-
       return parsed;
     }
-
     function saveNewClass() {
       if (!isAdmin) return;
       const title = document.getElementById("newClassTitle").value.trim();
       const subtitle = document.getElementById("newClassSubtitle").value.trim() || "সাধারণ জ্ঞান অনুশীলন";
       const rawText = document.getElementById("newClassText").value.trim();
-
       if (!title) { alert("ক্লাসের নাম লেখো!"); return; }
       if (!rawText) { alert("প্রশ্নগুলো পেস্ট করো!"); return; }
-
       const questions = parseQuestions(rawText);
       if (questions.length === 0) {
         alert("প্রশ্নের ফরম্যাট ঠিকমতো মেলেনি! ফরম্যাট দেখে আবার পেস্ট করো।");
         return;
       }
-
       classesData.push({
         id: "class-" + Date.now(),
         title,
         subtitle,
         questions
       });
-
       document.getElementById("gk-classes-data").textContent = JSON.stringify(classesData, null, 2);
       alert(`${title} যুক্ত হয়েছে (${questions.length}টি প্রশ্ন)। অন্য সবার জন্য লাইভ করতে "সবার জন্য লাইভ কোড কপি করো" বাটনে ক্লিক করো।`);
       showHome();
     }
-
     function deleteClass(id) {
       if (!isAdmin) return;
       if (!confirm("তুমি কি নিশ্চিত এই ক্লাসটি মুছে ফেলতে চাও?")) return;
@@ -4155,50 +4120,40 @@
       document.getElementById("gk-classes-data").textContent = JSON.stringify(classesData, null, 2);
       renderHome();
     }
-
     function copyUpdatedHtml() {
       if (!isAdmin) return;
       const wasAdmin = isAdmin;
       isAdmin = false;
       updateAdminUI();
-
-      // কপি করার আগে ডাইনামিক ভিউগুলো পরিষ্কার ও লুকানো হচ্ছে
       hideAllViews();
       document.getElementById("homeView").classList.remove("hidden");
       document.getElementById("studyList").innerHTML = "";
       document.getElementById("quizList").innerHTML = "";
       document.getElementById("scoreBox").textContent = "";
       document.getElementById("gk-classes-data").textContent = JSON.stringify(classesData, null, 2);
-
       const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-
       navigator.clipboard.writeText(fullHtml).then(() => {
         alert("আপডেটেড কোড কপি হয়েছে! GitHub-এর index.html ফাইলে পেস্ট করে Commit করে দাও।");
       }).catch(() => {
         alert("ক্লিপবোর্ডে কপি করা যায়নি; পেজ থেকে সোর্স কপি করে নাও।");
       });
-
       isAdmin = wasAdmin;
       updateAdminUI();
       openAddClass();
     }
-
     function renderHome() {
       const grid = document.getElementById("classGrid");
       grid.innerHTML = "";
-
       if (classesData.length === 0) {
         grid.innerHTML = `<div class="class-card"><p class="meta">এখনও কোনো ক্লাস যুক্ত করা হয়নি।</p></div>`;
         return;
       }
-
       classesData.forEach((cls) => {
         const card = document.createElement("div");
         card.className = "class-card";
         const deleteBtnHtml = isAdmin
           ? `<button class="btn danger" onclick="deleteClass('${escapeHtml(cls.id)}')">মুছো</button>`
           : "";
-
         card.innerHTML = `
           <div>
             <h2>${escapeHtml(cls.title)}</h2>
@@ -4213,25 +4168,21 @@
         grid.appendChild(card);
       });
     }
-
     function openClass(classId) {
       currentClass = classesData.find((c) => c.id === classId);
       if (!currentClass) return;
-
       hideAllViews();
       document.getElementById("activeClassLabel").textContent = currentClass.title;
       document.getElementById("classView").classList.remove("hidden");
       document.getElementById("searchInput").value = "";
       switchMode("study");
     }
-
     function switchMode(mode) {
       const studyTabBtn = document.getElementById("studyTabBtn");
       const quizTabBtn = document.getElementById("quizTabBtn");
       const shuffleBtn = document.getElementById("shuffleQuizBtn");
       const studySec = document.getElementById("studySection");
       const quizSec = document.getElementById("quizSection");
-
       if (mode === "study") {
         studyTabBtn.classList.add("active");
         quizTabBtn.classList.remove("active");
@@ -4248,25 +4199,21 @@
         renderQuiz();
       }
     }
-
     function renderStudy() {
       if (!currentClass) return;
       const list = document.getElementById("studyList");
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
       list.innerHTML = "";
-
       const filtered = currentClass.questions.filter(
         (item) =>
           item.q.toLowerCase().includes(query) ||
           item.ref.toLowerCase().includes(query) ||
           item.answer.toLowerCase().includes(query)
       );
-
       if (filtered.length === 0) {
         list.innerHTML = `<div class="q-card"><p>কোনো প্রশ্ন পাওয়া যায়নি।</p></div>`;
         return;
       }
-
       const labels = ["(A)", "(B)", "(C)", "(D)"];
       filtered.forEach((item) => {
         const card = document.createElement("div");
@@ -4287,28 +4234,22 @@
         list.appendChild(card);
       });
     }
-
     function renderQuiz() {
       if (!currentClass) return;
       const quizList = document.getElementById("quizList");
       document.getElementById("scoreBox").textContent = "";
       quizList.innerHTML = "";
-
       answeredQuizCount = 0;
       correctQuizCount = 0;
-
       currentQuizOrder = shuffleArray(currentClass.questions).map((item) => ({
         ...item,
         shuffledOptions: shuffleArray(item.options)
       }));
-
       const labels = ["(A)", "(B)", "(C)", "(D)"];
-
       currentQuizOrder.forEach((qItem, qIdx) => {
         const card = document.createElement("div");
         card.className = "q-card";
         card.dataset.qIndex = qIdx;
-
         const optsHtml = qItem.shuffledOptions
           .map((opt, oIdx) => `
             <label class="quiz-option" data-opt="${encodeURIComponent(opt)}">
@@ -4321,48 +4262,37 @@
               <span>${labels[oIdx] || ""} ${escapeHtml(opt)}</span>
             </label>
           `).join("");
-
         card.innerHTML = `
           <div class="q-title">${qIdx + 1}. ${escapeHtml(qItem.q.replace(/^[০-৯0-9]+\.\s*/, ""))}</div>
           <div class="q-ref">${escapeHtml(qItem.ref)}</div>
           <div class="options-list">${optsHtml}</div>
           <div class="quiz-feedback hidden"></div>
         `;
-
         quizList.appendChild(card);
       });
-
       updateQuizScore();
     }
-
     function selectQuizAnswer(qIdx, selectedValue) {
       const qItem = currentQuizOrder[qIdx];
       const card = document.querySelector(`.q-card[data-q-index="${qIdx}"]`);
-
       if (!qItem || !card || card.dataset.answered === "true") return;
-
       const selectedVal = decodeURIComponent(selectedValue);
       const isCorrect = selectedVal === qItem.answer;
-
       card.dataset.answered = "true";
       answeredQuizCount++;
       if (isCorrect) correctQuizCount++;
-
       card.querySelectorAll(".quiz-option").forEach((labelEl) => {
         const optVal = decodeURIComponent(labelEl.dataset.opt);
         const input = labelEl.querySelector("input");
         input.disabled = true;
-
         if (optVal === qItem.answer) {
           labelEl.classList.add("correct");
         } else if (optVal === selectedVal) {
           labelEl.classList.add("wrong");
         }
       });
-
       const feedback = card.querySelector(".quiz-feedback");
       feedback.classList.remove("hidden");
-
       if (isCorrect) {
         feedback.className = "quiz-feedback correct-feedback";
         feedback.textContent = "✅ সঠিক উত্তর! খুব ভালো!";
@@ -4370,19 +4300,14 @@
         feedback.className = "quiz-feedback wrong-feedback";
         feedback.textContent = `❌ ভুল উত্তর! সঠিক উত্তর: ${qItem.answer}`;
       }
-
       updateQuizScore();
     }
-
     function updateQuizScore() {
       const total = currentQuizOrder.length;
       document.getElementById("scoreBox").textContent =
         `উত্তর দিয়েছ: ${answeredQuizCount}/${total} | সঠিক: ${correctQuizCount}টি | ভুল: ${answeredQuizCount - correctQuizCount}টি`;
     }
-
     loadClassesFromStore();
     renderHome();
   </script>
-
- 
 </body></html>
