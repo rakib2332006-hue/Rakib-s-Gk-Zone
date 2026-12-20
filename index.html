@@ -230,6 +230,9 @@
     .history-item h4 { color:var(--primary-dark); margin-bottom:4px; }
     .history-answer { font-size:.88rem; color:var(--muted); margin-top:7px; }
     .muted-note { color:var(--muted); font-size:.86rem; }
+    .password-wrap { display:flex; gap:8px; align-items:stretch; margin-bottom:12px; }
+    .password-wrap .input-field { flex:1; min-width:0; margin-bottom:0; }
+    .password-toggle { white-space:nowrap; padding:0 12px; border:1px solid var(--border); border-radius:9px; background:var(--surface-alt); color:var(--text); cursor:pointer; font-weight:600; }
   </style>
 </head>
 <body>
@@ -268,7 +271,10 @@
             <label style="font-weight:600;display:block;margin-bottom:4px;">মোবাইল নম্বর</label>
             <input id="loginMobile" class="input-field" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
             <label style="font-weight:600;display:block;margin-bottom:4px;">পাসওয়ার্ড</label>
-            <input id="loginPassword" class="input-field" type="password" autocomplete="current-password" placeholder="তোমার পাসওয়ার্ড">
+            <div class="password-wrap">
+              <input id="loginPassword" class="input-field" type="password" autocomplete="current-password" placeholder="তোমার পাসওয়ার্ড">
+              <button class="password-toggle" type="button" onclick="togglePasswordVisibility('loginPassword', this)" aria-label="পাসওয়ার্ড দেখাও">👁 দেখাও</button>
+            </div>
             <button id="loginSubmitBtn" class="btn primary" onclick="studentLogin()">লগইন করো</button>
           </div>
           <div id="signupForm" class="hidden">
@@ -277,9 +283,15 @@
             <label style="font-weight:600;display:block;margin-bottom:4px;">মোবাইল নম্বর</label>
             <input id="signupMobile" class="input-field" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX">
             <label style="font-weight:600;display:block;margin-bottom:4px;">পাসওয়ার্ড (কমপক্ষে ১০ অক্ষর)</label>
-            <input id="signupPassword" class="input-field" type="password" autocomplete="new-password" minlength="10" placeholder="একটি শক্তিশালী পাসওয়ার্ড">
+            <div class="password-wrap">
+              <input id="signupPassword" class="input-field" type="password" autocomplete="new-password" minlength="10" placeholder="একটি শক্তিশালী পাসওয়ার্ড">
+              <button class="password-toggle" type="button" onclick="togglePasswordVisibility('signupPassword', this)" aria-label="পাসওয়ার্ড দেখাও">👁 দেখাও</button>
+            </div>
             <label style="font-weight:600;display:block;margin-bottom:4px;">পাসওয়ার্ড আবার লেখো</label>
-            <input id="signupPassword2" class="input-field" type="password" autocomplete="new-password" minlength="10" placeholder="একই পাসওয়ার্ড আবার লেখো">
+            <div class="password-wrap">
+              <input id="signupPassword2" class="input-field" type="password" autocomplete="new-password" minlength="10" placeholder="একই পাসওয়ার্ড আবার লেখো">
+              <button class="password-toggle" type="button" onclick="togglePasswordVisibility('signupPassword2', this)" aria-label="পাসওয়ার্ড দেখাও">👁 দেখাও</button>
+            </div>
             <button id="signupSubmitBtn" class="btn primary" onclick="studentSignup()">অ্যাকাউন্ট তৈরি করো</button>
           </div>
           <p class="muted-note">অ্যাকাউন্ট তৈরি করতে শুধু নাম, মোবাইল নম্বর ও পাসওয়ার্ড লাগবে। নিজের পাসওয়ার্ড কারও সঙ্গে শেয়ার করবে না।</p>
@@ -4058,9 +4070,18 @@
     let correctQuizCount = 0;
     let quizAnswerRecords = [];
     let attemptSaveStarted = false;
-    const API_URL = "https://script.google.com/macros/s/AKfycbyYySjAnYFh7UhXfuZYe9vyFnPQ9KaztIbr2vOFoWt8SQZxT6qO6GxtI4z5B8P2XCw_/exec";
+    const API_URL = "https://script.google.com/macros/s/AKfycbzWxLnXdauHJVqYfkAJTy6ylA9BhXQroVuH-nBC9TnNF6JWMAJK4DpurlZi8Ah_5-nn/exec";
     const AUTH_STORAGE_KEY = "rakib_gk_zone_session_v1";
     let studentSession = null;
+
+    // SHOW / HIDE PASSWORD
+    function togglePasswordVisibility(inputId, button) {
+      const field = document.getElementById(inputId);
+      const showing = field.type === "password";
+      field.type = showing ? "text" : "password";
+      button.textContent = showing ? "🙈 লুকাও" : "👁 দেখাও";
+      button.setAttribute("aria-label", showing ? "পাসওয়ার্ড লুকাও" : "পাসওয়ার্ড দেখাও");
+    }
 
     // STUDENT ACCOUNT + GOOGLE APPS SCRIPT API
     async function apiRequest(action, payload = {}) {
